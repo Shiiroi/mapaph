@@ -1,11 +1,4 @@
 ---
-/**
- * @file train-arrival-ph.astro
- * @description Train Arrival PH (Phase 1 Hub): Metro Manila MRT-3, LRT-1, and LRT-2
- * wait estimator, next-3-trains headway cadence, first/last train & transfer cutoff planner,
- * and interactive simulated corridor visualizer.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -188,7 +181,6 @@ const schemaGraph = {
 		data-supabase-key={import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || ''}
 		class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-mapa-ink"
 	>
-		<!-- Clean Editorial Page Header -->
 		<div class="max-w-4xl mb-6">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -213,7 +205,6 @@ const schemaGraph = {
 			</p>
 		</div>
 
-		<!-- Step 1 & 2: Rail Line Switcher + Inspect Station Controls -->
 		<section aria-label="Rail Line and Station Selection" class="mb-5 font-sans space-y-3">
 			<div class="flex items-center justify-between gap-2 flex-wrap">
 				<span class="text-xs font-bold uppercase tracking-wider text-mapa-muted">
@@ -280,7 +271,6 @@ const schemaGraph = {
 				})}
 			</div>
 
-			<!-- Compact Inspect Station Bar -->
 			<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-2.5">
 				<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
 					<div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2.5">
@@ -312,7 +302,6 @@ const schemaGraph = {
 						</div>
 					</div>
 
-					<!-- Manila Clock & Day Type Segmented Toggle -->
 					<div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
 						<div class="inline-flex items-center gap-2 h-10 px-3 rounded-xl border border-mapa-contour bg-mapa-canvas text-xs">
 							<span class="text-[10px] font-bold uppercase tracking-wider text-mapa-muted whitespace-nowrap">PHT</span>
@@ -339,9 +328,7 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Full-Width Corridor Map Row + 2-Column Arrivals & Trip Estimate Row -->
 		<section aria-label="Corridor Visualizer, Station Arrivals, and Train Trip Estimate" class="space-y-5 mb-12 font-sans">
-			<!-- Row 1: Full-Width Interactive Corridor Map / 2D Schematic / Station Spine -->
 			<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs">
 				<div class="p-4 border-b border-mapa-contour bg-mapa-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 					<div class="min-w-0">
@@ -353,7 +340,6 @@ const schemaGraph = {
 						</p>
 					</div>
 
-					<!-- 3-Way View Switcher -->
 					<div
 						class="inline-flex items-center p-1 rounded-xl border border-mapa-contour bg-mapa-canvas-dark shrink-0 self-start sm:self-auto"
 						role="tablist"
@@ -389,7 +375,6 @@ const schemaGraph = {
 					</div>
 				</div>
 
-				<!-- Sub-toolbar: Map Scope vs Station Filter + Est Toggle + Legend -->
 				<div class="px-4 py-2 border-b border-mapa-contour/70 bg-mapa-canvas-dark flex flex-wrap items-center justify-between gap-2 text-[11px]">
 					<div class="flex items-center gap-2 flex-wrap">
 						<div id="mapScopeControls" class="flex items-center gap-1.5 flex-wrap">
@@ -458,7 +443,6 @@ const schemaGraph = {
 					</div>
 				</div>
 
-				<!-- Panel 1: Leaflet OpenStreetMap View (Default) -->
 				<div id="mapViewPanel" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] bg-mapa-canvas-dark">
 					<div id="live-rail-map" class="w-full h-full z-10"></div>
 					<div
@@ -475,7 +459,6 @@ const schemaGraph = {
 					</div>
 				</div>
 
-				<!-- Panel 2: 2D Schematic Network Diagram SVG -->
 				<div id="diagramViewPanel" class="hidden w-full h-[340px] sm:h-[420px] lg:h-[460px] bg-mapa-canvas p-2 sm:p-3">
 					<svg
 						id="railDiagramSvg"
@@ -486,17 +469,13 @@ const schemaGraph = {
 					></svg>
 				</div>
 
-				<!-- Panel 3: Connected Station Timeline List -->
 				<div id="listViewPanel" class="hidden">
 					<div id="stationSpineScroll" class="relative pl-8 pr-3 sm:pr-4 py-3 max-h-[420px] lg:max-h-[460px] overflow-y-auto space-y-2 custom-scrollbar bg-mapa-canvas-dark">
-						<!-- Populated cleanly via train-arrival-client.ts -->
 					</div>
 				</div>
 			</div>
 
-			<!-- Row 2: Selected Station Arrivals (Left) + Train Trip Estimate (Right) -->
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-				<!-- Primary Card (7 cols): Selected Station Arrivals + Compact Live Sighting Footer -->
 				<div class="lg:col-span-7 bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
 					<div class="space-y-3">
 						<div id="selectedStationHeader" class="flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-mapa-contour/70">
@@ -516,9 +495,7 @@ const schemaGraph = {
 							</span>
 						</div>
 
-						<!-- Directional Wait & Next-3-Trains Cadence Boards -->
 						<section aria-label="Next 3 Trains Wait Cadence" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-						<!-- Forward Bound Card -->
 						<div id="cardFwd" class="rounded-xl border border-mapa-contour bg-mapa-canvas p-3 flex flex-col justify-between gap-2.5">
 							<div>
 								<div class="flex items-start justify-between gap-2 mb-2">
@@ -590,7 +567,6 @@ const schemaGraph = {
 							</div>
 						</div>
 
-						<!-- Reverse Bound Card -->
 						<div id="cardRev" class="rounded-xl border border-mapa-contour bg-mapa-canvas p-3 flex flex-col justify-between gap-2.5">
 							<div>
 								<div class="flex items-start justify-between gap-2 mb-2">
@@ -664,7 +640,6 @@ const schemaGraph = {
 						</section>
 					</div>
 
-					<!-- Compact Single-Row Live Train Sighting Footer -->
 					<div id="liveCheckInCard" class="pt-2.5 border-t border-mapa-contour/70 space-y-2">
 						<div class="flex items-center justify-between gap-2 flex-wrap">
 							<span class="text-xs font-semibold text-mapa-ink">
@@ -698,7 +673,6 @@ const schemaGraph = {
 					</div>
 				</div>
 
-				<!-- Train Trip Estimate (5 cols) -->
 				<div id="tripPlannerCard" class="lg:col-span-5 bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-4 shadow-xs space-y-3">
 					<div class="border-b border-mapa-contour/60 pb-2.5">
 						<div class="flex items-center justify-between gap-2">
@@ -719,7 +693,6 @@ const schemaGraph = {
 						</div>
 					</div>
 
-					<!-- Dedicated Trip Route Dropdowns (independent from map station inspection) -->
 					<div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-end">
 						<div class="space-y-1">
 							<div class="flex items-center justify-between gap-1">
@@ -769,7 +742,6 @@ const schemaGraph = {
 						</div>
 					</div>
 
-					<!-- One-Click Interchange Transfer Presets -->
 					<div class="flex flex-wrap items-center gap-1.5">
 						<span class="text-[10px] font-bold uppercase tracking-wider text-mapa-muted mr-0.5">
 							Interchanges:
@@ -803,7 +775,6 @@ const schemaGraph = {
 						</button>
 					</div>
 
-					<!-- 3-Metric Journey Output Strip -->
 					<div class="grid grid-cols-3 gap-2">
 						<div class="rounded-xl border border-mapa-contour bg-mapa-canvas p-2.5 text-center">
 							<span class="block text-[9px] font-bold uppercase tracking-wider text-mapa-muted">Next Wait</span>
@@ -819,7 +790,6 @@ const schemaGraph = {
 						</div>
 					</div>
 
-					<!-- Origin Gate Cutoff Status + Connecting Interchange Buffer -->
 					<div id="tripOriginCutoffBox" class="rounded-xl border border-mapa-contour bg-mapa-canvas px-3 py-2.5 text-xs text-mapa-ink">
 						<p id="tripOriginCutoffVerdict" class="leading-snug">
 							Calculating origin gate cutoff and destination arrival...
@@ -833,7 +803,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Pre-Rendered Complete Station Timetable Matrix (SSR for SEO + Instant Reference) -->
 		<section class="mb-12 font-sans" aria-label="Complete First and Last Train Station Timetable">
 			<div class="max-w-3xl mb-5">
 				<span class="text-xs font-bold uppercase tracking-wider text-mapa-green">
@@ -848,7 +817,6 @@ const schemaGraph = {
 			</div>
 
 			<div class="space-y-8">
-				<!-- MRT-3 SSR Table -->
 				<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 					<div class="px-5 py-3.5 border-b border-mapa-contour bg-mapa-canvas flex flex-wrap items-center justify-between gap-2">
 						<div>
@@ -887,7 +855,6 @@ const schemaGraph = {
 					</div>
 				</div>
 
-				<!-- LRT-1 SSR Table -->
 				<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 					<div class="px-5 py-3.5 border-b border-mapa-contour bg-mapa-canvas flex flex-wrap items-center justify-between gap-2">
 						<div>
@@ -926,7 +893,6 @@ const schemaGraph = {
 					</div>
 				</div>
 
-				<!-- LRT-2 SSR Table -->
 				<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 					<div class="px-5 py-3.5 border-b border-mapa-contour bg-mapa-canvas flex flex-wrap items-center justify-between gap-2">
 						<div>
@@ -967,7 +933,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Long-form Philippine Commuter Guide & Methodology Article (>1,000 prose words, zero emdashes) -->
 		<article class="max-w-4xl space-y-8 font-sans border-t border-mapa-contour pt-10">
 			<section>
 				<h2 class="font-serif text-2xl sm:text-3xl font-bold text-mapa-ink mb-3">
@@ -1020,7 +985,6 @@ const schemaGraph = {
 				</p>
 			</section>
 
-			<!-- Visible Frequently Asked Questions (synced 1:1 with FAQPage JSON-LD) -->
 			<section aria-label="Frequently Asked Questions">
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					Frequently Asked Questions About MRT &amp; LRT Schedules
@@ -1039,7 +1003,6 @@ const schemaGraph = {
 				</div>
 			</section>
 
-			<!-- Official Schedule & Regulatory Sources -->
 			<section class="p-5 rounded-2xl bg-mapa-canvas border border-mapa-contour">
 				<h2 class="font-serif text-lg font-bold text-mapa-ink mb-2">
 					Official Metro Manila Rail Operator &amp; Schedule Sources
@@ -1087,7 +1050,6 @@ const schemaGraph = {
 				</div>
 			</section>
 
-			<!-- Cross-links to Companion mapaPH Tools -->
 			<section class="p-5 rounded-2xl bg-mapa-canvas-dark border border-mapa-contour">
 				<h2 class="font-serif text-lg font-bold text-mapa-ink mb-3">
 					Companion Philippine Transit &amp; Fare Utilities

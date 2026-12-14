@@ -1,14 +1,4 @@
-/**
- * @file extract-lens-data.mjs
- * @description Extracts regions, provinces, and municities metadata from the local Lens repo
- * into a lightweight, client-side searchable directory for mapaPH tools.
- *
- * Accurately tracks statutory divisions:
- * - 18 Regions (including NCR, CAR, NIR, and BARMM)
- * - 82 Provinces (excluding pseudo-provincial map clusters Metro Manila and SGA)
- * - 149 Cities (33 HUCs, 5 ICCs, 111 Component Cities)
- * - 1,493 Municipalities
- */
+// Builds src/data/psgc-directory.json from a sibling local Lens checkout.
 
 import fs from "fs";
 import path from "path";
@@ -16,7 +6,6 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Source files in the adjacent local lens repository
 const LENS_GEO_DIR = path.resolve(
   __dirname,
   "../../../mapa/mapa/frontend/data-sets/geo",
@@ -56,7 +45,6 @@ function run() {
   const rawProvinces = JSON.parse(fs.readFileSync(PROVINCES_FILE, "utf8"));
   const rawMunicities = JSON.parse(fs.readFileSync(MUNICITIES_FILE, "utf8"));
 
-  // Region lookup map
   const regionMap = new Map();
   const regions = rawRegions.map((r) => {
     const slug = slugify(r.name);
@@ -75,9 +63,7 @@ function run() {
     return item;
   });
 
-  // Province lookup map
-  // In the Philippines, there are strictly 82 provinces.
-  // Metro Manila (1300000000) and SGA (1909900000) are regional / special administrative clusters, not provinces.
+  // Exclude Metro Manila (1300000000) and SGA (1909900000) so only the 82 statutory provinces are listed.
   const provinceMap = new Map();
   const provinces = [];
 
@@ -103,13 +89,11 @@ function run() {
 
     provinceMap.set(String(p.psgc), item);
 
-    // Only include true statutory provinces in the provinces list
     if (!isSpecial) {
       provinces.push(item);
     }
   }
 
-  // Municities
   const municities = rawMunicities.map((m) => {
     const slug = slugify(m.name);
     const prov = provinceMap.get(String(m.province_psgc));
@@ -136,7 +120,6 @@ function run() {
     };
   });
 
-  // Count child entities for 82 provinces
   for (const prov of provinces) {
     const children = municities.filter((m) => m.province_psgc === prov.psgc);
     prov.cities_count = children.filter((m) => m.level === "City").length;
@@ -160,15 +143,15 @@ function run() {
   const dataset = {
     generatedAt: new Date().toISOString(),
     counts: {
-      regions: regions.length, // 18
-      provinces: provinces.length, // 82
-      cities: cities.length, // 149
-      huc: huc.length, // 33
-      icc: icc.length, // 5
-      cc: cc.length, // 111
-      municipalities: muns.length, // 1,493
-      total_lgus: municities.length, // 1,642
-      total_divisions: regions.length + provinces.length + municities.length, // 1,742
+      regions: regions.length,
+      provinces: provinces.length,
+      cities: cities.length,
+      huc: huc.length,
+      icc: icc.length,
+      cc: cc.length,
+      municipalities: muns.length,
+      total_lgus: municities.length,
+      total_divisions: regions.length + provinces.length + municities.length,
     },
     regions,
     provinces,

@@ -1,10 +1,4 @@
 ---
-/**
- * @file coordinates.astro
- * @description Interactive PRS92 / UTM Zone 51N and WGS84 GPS coordinate converter tool for the Philippines.
- * Includes mathematical datum transformation explanations and QGIS projection guides.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -91,7 +85,6 @@ import Footer from '../../components/Footer.astro';
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -116,9 +109,7 @@ import Footer from '../../components/Footer.astro';
 			</p>
 		</div>
 
-		<!-- Converter Card Interface -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 shadow-sm mb-16">
-			<!-- Mode Toggle -->
 			<div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-5 border-b border-mapa-contour/60 font-sans">
 				<div class="flex flex-wrap items-center gap-3">
 					<span class="text-xs font-semibold text-mapa-ink/70 uppercase tracking-wider">Conversion Mode:</span>
@@ -144,7 +135,6 @@ import Footer from '../../components/Footer.astro';
 				</span>
 			</div>
 
-			<!-- Preset Landmarks -->
 			<div class="mb-6 font-sans text-xs">
 				<span class="text-mapa-muted font-medium mr-2">Try landmark presets:</span>
 				<div class="inline-flex flex-wrap gap-2 mt-2 sm:mt-0">
@@ -163,13 +153,10 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Out-of-bounds Warning Banner -->
 			<div id="range-warning" role="status" aria-live="polite" class="hidden mb-6 p-3.5 rounded-xl bg-mapa-rust/10 border border-mapa-rust/30 text-mapa-rust font-sans text-xs leading-relaxed">
 			</div>
 
-			<!-- Dynamic Inputs / Outputs Grid -->
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans">
-				<!-- Input Column -->
 				<div class="bg-mapa-canvas border border-mapa-contour/80 rounded-xl p-5 sm:p-6 shadow-xs">
 					<h3 id="input-heading" class="font-serif text-lg font-bold text-mapa-green mb-4">
 						Input Coordinates: WGS84 (GPS)
@@ -214,7 +201,6 @@ import Footer from '../../components/Footer.astro';
 					</div>
 				</div>
 
-				<!-- Output Column -->
 				<div class="bg-mapa-canvas border border-mapa-contour/80 rounded-xl p-5 sm:p-6 shadow-xs flex flex-col justify-between">
 					<div>
 						<h3 id="output-heading" class="font-serif text-lg font-bold text-mapa-green mb-4">
@@ -260,7 +246,6 @@ import Footer from '../../components/Footer.astro';
 			</div>
 		</div>
 
-		<!-- Technical Reference Guide -->
 		<article class="max-w-4xl mx-auto prose prose-stone font-serif mt-12 border-t border-mapa-contour/60 pt-12">
 			<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
 				Cartographic Reference Guide
@@ -451,7 +436,6 @@ SELECT ST_Distance(
 
 	<Footer />
 
-	<!-- Client-side Math Engine for Coordinate Conversion -->
 	<script is:inline>
 		(function () {
 			let isWgsToPrs = true;
@@ -496,7 +480,6 @@ SELECT ST_Distance(
 				const C = (e2 / (1 - e2)) * cosLat * cosLat;
 				const A_val = cosLat * dLon;
 
-				// Meridian distance M
 				const M = a * (
 					(1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256) * lat -
 					(3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 * e2 * e2 / 1024) * Math.sin(2 * lat) +

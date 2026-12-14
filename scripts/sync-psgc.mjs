@@ -1,16 +1,4 @@
-/**
- * @file sync-psgc.mjs
- * @description Syncs regions, provinces, and municities metadata from the Cloudflare R2 CDN
- * (or local Lens geo files as fallback) into a lightweight, client-side searchable directory.
- *
- * Checks HTTP ETag / Last-Modified to determine if new data was published to the CDN.
- *
- * Accurately tracks statutory divisions:
- * - 18 Regions (including NCR, CAR, NIR, and BARMM)
- * - 82 Provinces (excluding pseudo-provincial map clusters Metro Manila and SGA)
- * - 149 Cities (33 HUCs, 5 ICCs, 111 Component Cities)
- * - 1,493 Municipalities
- */
+// Syncs src/data/psgc-directory.json from Cloudflare R2 (ETag-checked) with local Lens fallback.
 
 import fs from "fs";
 import path from "path";
@@ -18,7 +6,6 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Load .env if present (native Node.js support)
 if (typeof process.loadEnvFile === "function") {
   try {
     process.loadEnvFile(path.resolve(__dirname, "../.env"));
@@ -32,7 +19,6 @@ const CDN_BASE_URL =
   process.env.PUBLIC_GEO_CDN_URL ||
   "https://pub-f9d925e99cc844ad9fac924a16e8f3a3.r2.dev";
 
-// Local fallback directory
 const LOCAL_LENS_GEO_DIR = path.resolve(
   __dirname,
   "../../../mapa/mapa/frontend/data-sets/geo",
@@ -58,9 +44,6 @@ function round(num, decimals = 2) {
   return Math.round(Number(num) * factor) / factor;
 }
 
-/**
- * Fetch a JSON file from the CDN, or fall back to local disk if network fails
- */
 async function loadDataset(filename) {
   const cdnUrl = `${CDN_BASE_URL.replace(/\/$/, "")}/${filename.replace(/^\//, "")}`;
   console.log(`Fetching ${filename} from CDN (${cdnUrl})...`);
@@ -97,9 +80,6 @@ async function loadDataset(filename) {
   }
 }
 
-/**
- * Check if the CDN data has changed using HTTP HEAD
- */
 async function checkCdnEtag() {
   try {
     const cdnUrl = `${CDN_BASE_URL.replace(/\/$/, "")}/regions.json`;
@@ -134,7 +114,6 @@ async function run() {
   console.log("=== mapaPH PSGC Data Sync ===");
   console.log(`Target CDN: ${CDN_BASE_URL}`);
 
-  // Check remote ETag
   const remoteHead = await checkCdnEtag();
   if (remoteHead && existingMeta?.etag && !force) {
     if (remoteHead.etag === existingMeta.etag) {
@@ -164,7 +143,6 @@ async function run() {
     "Processing and validating Philippine administrative divisions...",
   );
 
-  // Region lookup map
   const regionMap = new Map();
   const regions = rawRegions.map((r) => {
     const slug = slugify(r.name);
@@ -183,9 +161,7 @@ async function run() {
     return item;
   });
 
-  // Province lookup map
-  // Strictly 82 statutory provinces in the Philippines.
-  // Metro Manila (1300000000) and SGA (1909900000) are regional/special administrative clusters.
+  // Exclude Metro Manila (1300000000) and SGA (1909900000) so only the 82 statutory provinces are listed.
   const provinceMap = new Map();
   const provinces = [];
 
@@ -216,7 +192,6 @@ async function run() {
     }
   }
 
-  // Municities
   const municities = rawMunicities.map((m) => {
     const slug = slugify(m.name);
     const prov = provinceMap.get(String(m.province_psgc));
@@ -243,7 +218,6 @@ async function run() {
     };
   });
 
-  // Calculate child counts
   for (const prov of provinces) {
     const children = municities.filter((m) => m.province_psgc === prov.psgc);
     prov.cities_count = children.filter((m) => m.level === "City").length;
@@ -273,15 +247,15 @@ async function run() {
       cdnUrl: CDN_BASE_URL,
     },
     counts: {
-      regions: regions.length, // 18
-      provinces: provinces.length, // 82
-      cities: cities.length, // 149
-      huc: huc.length, // 33
-      icc: icc.length, // 5
-      cc: cc.length, // 111
-      municipalities: muns.length, // 1,493
-      total_lgus: municities.length, // 1,642
-      total_divisions: regions.length + provinces.length + municities.length, // 1,742
+      regions: regions.length,
+      provinces: provinces.length,
+      cities: cities.length,
+      huc: huc.length,
+      icc: icc.length,
+      cc: cc.length,
+      municipalities: muns.length,
+      total_lgus: municities.length,
+      total_divisions: regions.length + provinces.length + municities.length,
     },
     regions,
     provinces,

@@ -1,9 +1,4 @@
 ---
-/**
- * @file DocsGeojsonGuide.astro
- * @description Technical developer guide detailing Philippine spatial coordinate reference systems (CRS),
- * RFC 7946 GeoJSON specifications, TopoJSON simplification, and Turf.js spatial join algorithms.
- */
 ---
 
 <span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
@@ -18,7 +13,6 @@
 </p>
 
 <div class="mt-10 border-t border-mapa-contour/60 pt-8 space-y-12 font-serif">
-	<!-- SECTION 1: Philippine Coordinate Systems -->
 	<section>
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			1. Philippine Coordinate Reference Systems (CRS)
@@ -50,7 +44,6 @@
 		</div>
 	</section>
 
-	<!-- SECTION 2: GeoJSON Feature Schema -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			2. mapaPH RFC 7946 GeoJSON Feature Schema
@@ -115,7 +108,6 @@
 		</ul>
 	</section>
 
-	<!-- SECTION 3: Spatial Joining with Turf.js -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			3. Client-Side Spatial Queries with Turf.js
@@ -169,7 +161,6 @@ export function findContainingBoundary(point, featureCollection) {
 		</div>
 	</section>
 
-	<!-- SECTION 4: TopoJSON Simplification & File Compression -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			4. TopoJSON Arc-Sharing and Web Optimization
@@ -215,7 +206,6 @@ mapshaper ph_municipalities_raw.geojson \\
   -o format=topojson precision=0.0001 ph_municipalities_optimized.topojson`}</pre>
 	</section>
 
-	<!-- SECTION 5: GDAL / OGR Reprojection Commands -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			5. Reprojecting NAMRIA Shapefiles to WGS 84 via GDAL

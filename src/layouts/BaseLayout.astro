@@ -1,28 +1,13 @@
 ---
-/**
- * @file BaseLayout.astro
- * @description Root HTML document shell. Configures global styling, SEO metadata, and JSON-LD schema.
- */
-
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 
-/**
- * Component properties for the BaseLayout.
- */
 interface Props {
-	/** The document title shown in browser tab headers and search index headlines. */
 	title: string;
-	/** The meta description summary for SEO search engine result snippets. */
 	description: string;
-	/** Optional comma-separated meta keywords for search engines. */
 	keywords?: string;
-	/** Optional URL path for the Open Graph sharing image snippet. Defaults to '/default-og.png'. */
 	ogImage?: string;
-	/** 
-	 * Optional flag to add a 'noindex, follow' robots directive. 
-	 * Used for in-development pages that shouldn't be indexed but whose link equity should be followed.
-	 */
+	/** Emits 'noindex, follow' for unfinished pages while keeping link crawling enabled. */
 	noindex?: boolean;
 }
 
@@ -50,24 +35,20 @@ const resolvedOgImage = new URL(ogImage || '/default-og.png', Astro.site || Astr
 		<link rel="icon" type="image/svg+xml" href="/ph.svg" />
 		<meta name="generator" content={Astro.generator} />
 
-		<!-- Performance: Resource Hints & Preconnect -->
 		<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 		<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 		<link rel="preconnect" href="https://pub-f9d925e99cc844ad9fac924a16e8f3a3.r2.dev" crossorigin />
 		<link rel="dns-prefetch" href="https://pub-f9d925e99cc844ad9fac924a16e8f3a3.r2.dev" />
 
-		<!-- Robots Directives -->
 		{noindex ? (
 			<meta name="robots" content="noindex, follow" />
 		) : (
 			<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 		)}
 
-		<!-- Google AdSense / Site Verification -->
 		<meta name="google-adsense-account" content="ca-pub-7494033520495523" />
 		<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494033520495523" crossorigin="anonymous"></script>
 
-		<!-- Primary Meta Tags -->
 		<title>{title}</title>
 		<meta name="title" content={title} />
 		<meta name="description" content={description} />
@@ -76,13 +57,11 @@ const resolvedOgImage = new URL(ogImage || '/default-og.png', Astro.site || Astr
 		<meta name="theme-color" content="#1a4d2e" />
 		<link rel="canonical" href={canonicalURL} />
 
-		<!-- Geo / Civic Local SEO -->
 		<meta name="geo.region" content="PH" />
 		<meta name="geo.placename" content="Philippines" />
 		<meta name="geo.position" content="12.8797;121.7740" />
 		<meta name="ICBM" content="12.8797, 121.7740" />
 
-		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="mapaPH" />
 		<meta property="og:locale" content="en_PH" />
@@ -92,14 +71,12 @@ const resolvedOgImage = new URL(ogImage || '/default-og.png', Astro.site || Astr
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={resolvedOgImage} />
 
-		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
 		<meta property="twitter:url" content={canonicalURL} />
 		<meta property="twitter:title" content={title} />
 		<meta property="twitter:description" content={description} />
 		<meta property="twitter:image" content={resolvedOgImage} />
 
-		<!-- Global Schema.org JSON-LD (Organization & WebSite) -->
 		<script type="application/ld+json" is:inline>
 			{
 				"@context": "https://schema.org",

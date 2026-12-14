@@ -1,10 +1,4 @@
 ---
-/**
- * @file GuidesSection.astro
- * @description Homepage showcase of technical documentation, cartographic standards,
- * and open-data methodology articles published on mapaPH.
- */
-
 const guides = [
 	{
 		title: "Philippine Standard Geographic Code (PSGC) Reference Guide",
@@ -74,7 +68,6 @@ const guides = [
 	class="bg-mapa-canvas border-t border-mapa-contour/60 py-16 md:py-24 font-serif"
 >
 	<div class="max-w-7xl mx-auto px-6 lg:px-8">
-		<!-- Section Header -->
 		<div class="border-b border-mapa-contour/50 pb-5 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
 			<div>
 				<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green block mb-1.5">
@@ -95,7 +88,6 @@ const guides = [
 			</a>
 		</div>
 
-		<!-- Guides Grid -->
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans">
 			{guides.map((guide) => (
 				<article class="flex flex-col justify-between bg-mapa-canvas-dark border border-mapa-contour/80 rounded-xl p-6 transition-all duration-300 hover:border-mapa-green/60 hover:-translate-y-0.5 shadow-xs">

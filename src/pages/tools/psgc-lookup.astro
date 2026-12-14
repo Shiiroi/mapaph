@@ -1,17 +1,10 @@
 ---
-/**
- * @file psgc-lookup.astro
- * @description Interactive search and code decoder for the Philippine Standard Geographic Code (PSGC).
- * Powered by pre-indexed Lens geographic metadata with comprehensive reference documentation.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import PsgcSpotlight from '../../components/PsgcSpotlight.astro';
 import psgcData from '../../data/psgc-directory.json';
 
-// Prepare a compact client index
 const directoryItems = [
 	...psgcData.regions.map((r) => ({
 		p: r.psgc,
@@ -141,7 +134,6 @@ const directoryItems = [
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -166,9 +158,7 @@ const directoryItems = [
 			</p>
 		</div>
 
-		<!-- Interactive Tool Shell -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 shadow-sm mb-10">
-			<!-- Search & Filter Controls -->
 			<div class="space-y-4 mb-6">
 				<div class="relative">
 					<label for="psgc-search-input" class="sr-only">Search by LGU name or PSGC code</label>
@@ -196,7 +186,6 @@ const directoryItems = [
 					</button>
 				</div>
 
-				<!-- Filter Pills -->
 				<div class="space-y-2.5 font-sans text-xs">
 					<div class="flex flex-wrap items-center gap-2">
 						<span class="text-mapa-ink/60 font-medium mr-1">Filter level:</span>
@@ -217,7 +206,6 @@ const directoryItems = [
 						</button>
 					</div>
 
-					<!-- City Classification Sub-Filters -->
 					<div class="flex flex-wrap items-center gap-1.5 pt-0.5 border-t border-mapa-contour/40">
 						<span class="text-mapa-clay text-[11px] font-medium mr-1">City Classes (149 Total):</span>
 						<button type="button" data-filter="HUC" class="filter-pill px-2.5 py-0.5 rounded-md border border-mapa-contour bg-mapa-canvas text-mapa-ink/80 hover:border-mapa-green/50 text-[11px] font-medium transition-colors">
@@ -233,7 +221,6 @@ const directoryItems = [
 				</div>
 			</div>
 
-			<!-- Active Inspector Card (Highlighted Selection) -->
 			<div id="inspector-card" class="bg-mapa-canvas border border-mapa-contour/80 rounded-xl p-6 shadow-sm mb-6 transition-all duration-200">
 				<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-mapa-contour/50 pb-5 mb-5">
 					<div>
@@ -294,7 +281,6 @@ const directoryItems = [
 				</div>
 			</div>
 
-			<!-- Search Results Grid -->
 			<div>
 				<div class="flex items-center justify-between font-sans text-xs text-mapa-ink/60 mb-3">
 					<span id="results-count">Showing first 30 of {directoryItems.length} administrative units</span>
@@ -325,10 +311,8 @@ const directoryItems = [
 			</div>
 		</div>
 
-		<!-- Administrative Hierarchy Summary Widget (Secondary Reference below Lookup) -->
 		<PsgcSpotlight />
 
-		<!-- Comprehensive Reference Guide (Authoritative Content) -->
 		<article class="max-w-4xl mx-auto prose prose-stone font-serif mt-12 border-t border-mapa-contour/60 pt-12">
 			<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
 				Technical Reference & User Manual
@@ -348,7 +332,6 @@ const directoryItems = [
 				Traditionally, the PSGC utilized a <strong>9-digit numerical sequence</strong> organized in a nested administrative hierarchy. In recent years, the PSA transitioned to a <strong>10-digit code</strong> to accommodate future expansion and standardized sub-regional municipal clusters. Both systems break down into four distinct levels:
 			</p>
 
-			<!-- Breakdown Diagram Box -->
 			<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-xl p-6 my-6 font-sans">
 				<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
 					<div class="p-3 bg-mapa-canvas rounded-lg border border-mapa-contour/70">
@@ -501,7 +484,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 
 	<Footer />
 
-	<!-- Client-side Interactive Search & Decoder Engine -->
 	<script is:inline define:vars={{ items: directoryItems }}>
 		(function () {
 			let currentFilter = 'All';
@@ -619,7 +601,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 						</div>
 					</div>
 
-					<!-- Visual 10-Digit Code Decoder Bar -->
 					<div class="mb-5">
 						<div class="flex items-center justify-between gap-2 mb-2">
 							<span class="font-sans text-xs font-semibold uppercase tracking-wider text-mapa-clay block">
@@ -659,7 +640,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 						</div>
 					</div>
 
-					<!-- Data Metrics Grid -->
 					<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-sans">
 						<div class="p-3 bg-mapa-canvas-dark/60 rounded-lg border border-mapa-contour/40">
 							<span class="text-xs text-mapa-ink/60 block">2024 Population</span>
@@ -701,7 +681,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 					</div>
 				`;
 
-				// Attach 1-click copy handler to copy buttons
 				inspectorCard.querySelectorAll('.copy-psgc-btn').forEach(btn => {
 					btn.addEventListener('click', async (e) => {
 						e.preventDefault();
@@ -816,7 +795,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 					`;
 				}).join('');
 
-				// Attach click listeners to result cards
 				document.querySelectorAll('.result-item').forEach(btn => {
 					btn.addEventListener('click', () => {
 						const psgc = btn.getAttribute('data-psgc');
@@ -829,7 +807,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 				});
 			}
 
-			// Filter pill click handlers
 			filterPills.forEach(pill => {
 				pill.addEventListener('click', () => {
 					filterPills.forEach(p => {
@@ -882,7 +859,6 @@ merged_map = boundaries.merge(census_df, on="psgc", how="inner")</code></pre>
 				}
 			}
 
-			// Initial render
 			renderInspector(activeItem);
 			renderResults();
 		})();

@@ -1,8 +1,3 @@
-/**
- * @file build-zip-codes.mjs
- * @description Ingests, normalizes, and builds the Philippine ZIP / Postal Code dataset.
- */
-
 import https from "node:https";
 import fs from "node:fs";
 import path from "node:path";
@@ -72,7 +67,6 @@ https
         };
       });
 
-      // Sort by ZIP code ascending, then name
       cleaned.sort(
         (a, b) => a.zip.localeCompare(b.zip) || a.name.localeCompare(b.name),
       );

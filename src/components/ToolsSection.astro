@@ -1,9 +1,4 @@
 ---
-/**
- * @file ToolsSection.astro
- * @description Grid directory of mapping applications with custom schematic previews per tool.
- */
-
 import { Image } from 'astro:assets';
 import lensImg from '../assets/lens.png';
 
@@ -122,7 +117,6 @@ const tools = [
 ---
 
 <section id="tools" class="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24">
-	<!-- Section Header -->
 	<div class="border-b border-mapa-contour/50 pb-5 mb-10 font-serif flex flex-col sm:flex-row sm:items-end justify-between gap-4">
 		<div>
 			<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green block mb-1.5">
@@ -140,7 +134,6 @@ const tools = [
 		</a>
 	</div>
 
-	<!-- Card Grid -->
 	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-sans">
 		{tools.map((tool) => {
 			const isExternal = tool.url.startsWith("http");
@@ -148,7 +141,6 @@ const tools = [
 				<div
 					class="flex flex-col bg-mapa-canvas border border-mapa-contour/80 rounded-xl overflow-hidden transition-all duration-300 group relative hover:border-mapa-green/60 hover:-translate-y-1 cursor-pointer shadow-xs"
 				>
-					{/* Overlay anchor covering container */}
 					<a
 						href={tool.url}
 						target={isExternal ? "_blank" : "_self"}
@@ -157,7 +149,6 @@ const tools = [
 						aria-label={`Visit ${tool.name}`}
 					/>
 
-					<!-- Card Preview Container -->
 					<div class="block border-b border-mapa-contour/50 overflow-hidden relative z-0">
 						{tool.image ? (
 							<div class="h-44 bg-mapa-canvas-dark overflow-hidden relative">
@@ -171,7 +162,6 @@ const tools = [
 							<div class="h-44 bg-mapa-canvas-dark flex flex-col items-center justify-center p-5 text-center border-b border-mapa-contour/30 relative overflow-hidden">
 								<div class="absolute inset-0 opacity-15 bg-[radial-gradient(#3d5a45_1px,transparent_1px)] [background-size:16px_16px]" aria-hidden="true"></div>
 
-								{/* Tool-specific schematic preview */}
 								{tool.id === "psgc" && (
 									<div class="relative z-10 flex flex-col items-center gap-2 w-full">
 										<div class="inline-flex items-center gap-1 font-mono text-xs font-bold">
@@ -319,9 +309,7 @@ const tools = [
 						)}
 					</div>
 
-					<!-- Card Body -->
 					<div class="p-5 flex flex-col flex-grow">
-						<!-- Badges -->
 						<div class="flex flex-wrap items-center gap-2 mb-3">
 							<span class="uppercase text-[9px] font-bold tracking-wider px-2 py-0.5 rounded bg-mapa-contour/50 border border-mapa-contour text-mapa-ink/75 select-none">
 								{tool.category}
@@ -331,7 +319,6 @@ const tools = [
 							</span>
 						</div>
 
-						<!-- Tool Name & Description -->
 						<h3 class="font-serif text-base font-bold text-mapa-ink group-hover:text-mapa-green transition-colors min-h-[3rem] flex items-center leading-snug">
 							{tool.name}
 						</h3>
@@ -340,7 +327,6 @@ const tools = [
 							{tool.description}
 						</p>
 
-						<!-- Actions -->
 						<div class="flex items-center justify-between mt-5 pt-3 border-t border-mapa-contour/40 text-xs">
 							<span class="text-mapa-green font-semibold inline-flex items-center gap-1 group-hover:underline">
 								<span>Open Tool</span>

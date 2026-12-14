@@ -1,9 +1,4 @@
 ---
-/**
- * @file HubNavbar.astro
- * @description Sticky header navigation bar containing the logo wordmark and page links.
- */
-
 import { Image } from 'astro:assets';
 import logoImg from '../assets/ph.svg';
 
@@ -16,7 +11,6 @@ const isDocs = pathname.startsWith('/docs');
 <header class="sticky top-0 z-50 bg-mapa-canvas/95 backdrop-blur-md border-b border-mapa-contour">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex items-center justify-between h-16">
-			<!-- Left: Logo & Wordmark -->
 			<a href="/" class="flex items-center gap-2 sm:gap-2.5 py-2 pr-2 group shrink-0">
 				<Image
 					src={logoImg}
@@ -31,7 +25,6 @@ const isDocs = pathname.startsWith('/docs');
 				</span>
 			</a>
 
-			<!-- Right: Nav Links & Socials -->
 			<nav aria-label="Main Navigation" class="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
 				<a
 					href="/tools"
@@ -69,7 +62,6 @@ const isDocs = pathname.startsWith('/docs');
 
 				<div class="h-4 w-px bg-mapa-contour mx-1 hidden sm:block" aria-hidden="true"></div>
 
-				<!-- Social Links (Desktop/Tablet) -->
 				<div class="hidden sm:flex items-center gap-1">
 					<a
 						href="https://www.facebook.com/share/16LuySJAGLA/?mibextid=wwXIfr"

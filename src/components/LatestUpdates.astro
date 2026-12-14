@@ -1,19 +1,9 @@
 ---
-/**
- * @file LatestUpdates.astro
- * @description Dynamic changelog section highlighting active development across the ecosystem.
- * Fetches latest releases from GitHub API at build time, with try/catch wrapping and a local cache fallback.
- */
-
 import fallbackChangelog from "../data/changelog-fallback.json";
 
-// List of repositories in the ecosystem that we track.
-// Adding a new tool later is as simple as adding its 'owner/repo' string here.
-// Note: Fetching our own release info ('Shiiroi/mapaph') during our own build is completely safe and correct.
-// It is a read-only API call, not a build process depending on its own build output (no circular dependency risk).
+// Read-only build-time GitHub Releases lookup (including self-repo 'Shiiroi/mapaph' is safe).
 const TRACKED_REPOS = ["Shiiroi/mapa", "Shiiroi/mapaph"];
 
-// Structure of normalized release data used for UI rendering
 interface ReleaseEntry {
 	repo: string;
 	repoName: string;
@@ -24,30 +14,24 @@ interface ReleaseEntry {
 	url: string;
 }
 
-// Map tracked repo path to user-friendly project name for UI presentation
 const REPO_NAME_MAP: Record<string, string> = {
 	"Shiiroi/mapa": "Lens",
 	"Shiiroi/mapaph": "Hub",
 };
 
-/**
- * Truncates markdown release descriptions to ~2-3 sentences.
- * Strips basic markdown structures for clean plain-text presentation in the timeline card.
- */
 function cleanAndTruncateDescription(bodyText: string): string {
 	if (!bodyText) return "";
 
 	let text = bodyText
-		.replace(/^#+\s+.+$/gm, "") // Remove headers
-		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // Simplify markdown links to just their label
-		.replace(/[*_`~]/g, "") // Strip formatting symbols
-		.replace(/^\s*[-*+]\s+/gm, "") // Strip bullets
-		.replace(/^\s*>\s+/gm, "") // Strip blockquotes
-		.replace(/\s*\u2014\s*/g, " - ") // Replace emdashes with spaced hyphens
-		.replace(/\s+/g, " ") // Normalize spaces
+		.replace(/^#+\s+.+$/gm, "")
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+		.replace(/[*_`~]/g, "")
+		.replace(/^\s*[-*+]\s+/gm, "")
+		.replace(/^\s*>\s+/gm, "")
+		.replace(/\s*\u2014\s*/g, " - ") // Strip emdashes so audit:content stays clean.
+		.replace(/\s+/g, " ")
 		.trim();
 
-	// Match sentences ending in punctuation
 	const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
 	const truncated = sentences.slice(0, 3).join(" ").trim();
 
@@ -59,13 +43,11 @@ function cleanAndTruncateDescription(bodyText: string): string {
 
 const releases: ReleaseEntry[] = [];
 
-// Fetch latest release details for each repository at build time.
-// Note: We use GITHUB_API_TOKEN to get a higher rate limit (5,000 requests/hour) in CI/Vercel.
+// Optional token raises GitHub API rate limits (60 -> 5,000 req/hr) during CI builds.
 const apiToken = import.meta.env.GITHUB_API_TOKEN;
 
 for (const repo of TRACKED_REPOS) {
 	try {
-		// Fetch with standard User-Agent header (required by GitHub) and authenticated token if available
 		const headers: Record<string, string> = {
 			"User-Agent": "mapaph-hub-builder",
 		};
@@ -96,13 +78,12 @@ for (const repo of TRACKED_REPOS) {
 			url: data.html_url || `https://github.com/${repo}/releases`,
 		});
 	} catch (error) {
-		// Log warning but DO NOT fail the build. A flaky third-party API must not crash our production site.
+		// Keep builds passing offline or when GitHub API is unreachable by falling back to the snapshot.
 		console.warn(
 			`[Changelog Sync] Failed to fetch release details for '${repo}'. Falling back to local snapshot.`,
 			error,
 		);
 
-		// Fallback to the local cache snapshot
 		const cached = (fallbackChangelog as any)[repo];
 		if (cached) {
 			releases.push({
@@ -115,7 +96,6 @@ for (const repo of TRACKED_REPOS) {
 				url: cached.url,
 			});
 		} else {
-			// Extremely safe backup if both API and fallback fail
 			releases.push({
 				repo,
 				repoName: REPO_NAME_MAP[repo] || repo,
@@ -129,7 +109,6 @@ for (const repo of TRACKED_REPOS) {
 	}
 }
 
-// Sort compiled releases newest first across all tracked repositories
 releases.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 ---
 
@@ -139,7 +118,6 @@ releases.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 >
 	<div class="max-w-7xl mx-auto px-6 lg:px-8">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-			<!-- Left Column: Title / Header -->
 			<div class="lg:col-span-4 flex flex-col justify-start">
 				<div class="flex items-center gap-2 mb-4">
 					<span
@@ -162,7 +140,6 @@ releases.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 				</p>
 			</div>
 
-			<!-- Right Column: Timeline list -->
 			<div class="lg:col-span-8">
 				<div class="flow-root font-sans">
 					<ul class="-mb-8">
@@ -177,7 +154,6 @@ releases.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 											/>
 										) : null}
 										<div class="relative flex items-start space-x-3">
-											<!-- Timeline node dot -->
 											<div class="relative">
 												<span class="flex h-10 w-10 items-center justify-center rounded-full bg-mapa-green text-mapa-canvas ring-8 ring-mapa-canvas-dark">
 													<svg
@@ -196,7 +172,6 @@ releases.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 													</svg>
 												</span>
 											</div>
-											<!-- Content card -->
 											<div class="min-w-0 flex-1 bg-mapa-canvas border border-mapa-contour/80 rounded-lg p-5 ml-4 hover:border-mapa-clay transition-colors duration-200">
 												<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-mapa-contour/40 pb-2.5 mb-3">
 													<div class="flex items-center gap-3">

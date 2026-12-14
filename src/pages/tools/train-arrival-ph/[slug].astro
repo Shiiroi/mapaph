@@ -1,10 +1,4 @@
 ---
-/**
- * @file [slug].astro
- * @description Static per-station schedule, first/last train, headway cadence,
- * ride-time matrix, and transfer cutoff page for all 51 MRT-3, LRT-1, and LRT-2 stations.
- */
-
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
@@ -342,7 +336,6 @@ const schemaGraph = {
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-mapa-ink">
-		<!-- Section 1: Visible Breadcrumb & Station Header -->
 		<div class="max-w-4xl mb-6">
 			<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -372,7 +365,6 @@ const schemaGraph = {
 			</p>
 		</div>
 
-		<!-- Section 2: Quick Summary Card & Live Tracker CTA -->
 		<section aria-label="Weekday Schedule Summary and Live Tracker" class="mb-8 font-sans">
 			<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark p-5 sm:p-6 shadow-xs space-y-5">
 				<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -462,7 +454,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Section 3: Full Weekday & Weekend Timetable Table -->
 		<section aria-label="Full Weekday and Weekend Timetable" class="mb-8 font-sans">
 			<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 				<div class="px-5 py-3.5 border-b border-mapa-contour bg-mapa-canvas flex flex-wrap items-center justify-between gap-2">
@@ -524,7 +515,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Section 4: Headway Frequency & Fleet Table -->
 		<section aria-label="Train Frequency and Active Fleet" class="mb-8 font-sans">
 			<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 				<div class="px-5 py-3.5 border-b border-mapa-contour bg-mapa-canvas">
@@ -560,7 +550,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Section 5: Ride Times From This Station -->
 		<section aria-label="Ride Times From This Station" class="mb-8 font-sans">
 			<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 				<div class="px-5 py-3.5 border-b border-mapa-contour bg-mapa-canvas flex flex-wrap items-center justify-between gap-2">
@@ -610,7 +599,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Section 6: Transfers & Connections -->
 		<section aria-label="Transfers and Connections" class="mb-8 font-sans">
 			<div class="rounded-2xl border border-mapa-contour bg-mapa-canvas-dark p-5 space-y-4">
 				<div class="flex flex-wrap items-center justify-between gap-2">
@@ -692,7 +680,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Section 7: Adjacent Stations & Full Line Navigation -->
 		<section aria-label="Adjacent Stations and Full Line Directory" class="mb-10 font-sans space-y-5">
 			<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 				{prevStationEntry ? (
@@ -777,7 +764,6 @@ const schemaGraph = {
 			</div>
 		</section>
 
-		<!-- Section 8: Station Commuter Guide Prose -->
 		<article class="max-w-4xl space-y-8 font-sans border-t border-mapa-contour pt-10">
 			<section class="space-y-4">
 				<h2 class="font-serif text-2xl sm:text-3xl font-bold text-mapa-ink">
@@ -799,7 +785,6 @@ const schemaGraph = {
 				</p>
 			</section>
 
-			<!-- Section 9: Visible FAQ -->
 			<section aria-label="Frequently Asked Questions">
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					Frequently Asked Questions About {station.name} {lineShort}
@@ -818,7 +803,6 @@ const schemaGraph = {
 				</div>
 			</section>
 
-			<!-- Section 10: Official Sources & Disclaimer -->
 			<section class="p-5 rounded-2xl bg-mapa-canvas border border-mapa-contour">
 				<h2 class="font-serif text-lg font-bold text-mapa-ink mb-2">
 					Official {lineShort} Operator &amp; Schedule Sources

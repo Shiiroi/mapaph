@@ -1,9 +1,3 @@
-/**
- * @file rail-lines.ts
- * @description Shared Metro Manila rail master dataset (LRT-1, LRT-2, MRT-3)
- * powering station maps, fare matrices, and schedule/headway estimators.
- */
-
 export type LineKey = "lrt1" | "mrt3" | "lrt2";
 
 export interface RailLineMeta {
@@ -720,7 +714,7 @@ export const TRANSFER_HUBS = [
   },
 ];
 
-// Official operating hours and dispatch cadence specs (Minutes since midnight Manila Time UTC+8)
+// Minutes since midnight in Asia/Manila (UTC+8).
 export const SCHEDULE_SPECS: Record<LineKey, LineScheduleSpec> = {
   mrt3: {
     lineKey: "mrt3",
@@ -904,10 +898,7 @@ export interface ComputedStationSchedule {
   weekendLastRev: number;
 }
 
-/**
- * Computes estimated first and last train passing times for every station on a line
- * based on terminal dispatch schedules, station distance (km), and dwell offsets.
- */
+/** Estimates first and last passing times per station from terminal schedules, km, and dwell offsets. */
 export function buildLineTimetable(
   lineKey: LineKey,
 ): ComputedStationSchedule[] {

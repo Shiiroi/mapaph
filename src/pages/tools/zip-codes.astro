@@ -1,10 +1,4 @@
 ---
-/**
- * @file zip-codes.astro
- * @description Interactive search, inspector, and reference guide for Philippine ZIP / Postal Codes (PHLPost).
- * Features client-side zero-latency search across 2,139 postal delivery zones, 1-click copy, and technical documentation.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -18,7 +12,6 @@ import {
 const totalCount = zipData.meta.total;
 const entries = zipData.entries;
 
-// Extract unique regions for the filter dropdown
 const uniqueRegions = Array.from(new Set(entries.map((e) => e.region))).sort();
 
 // Precompute raw location string -> canonical directory slug for client and SSR table links
@@ -118,7 +111,6 @@ for (const entry of entries) {
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -143,9 +135,7 @@ for (const entry of entries) {
 			</p>
 		</div>
 
-		<!-- Interactive Lookup & Inspector Card -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 shadow-sm mb-12">
-			<!-- Search Controls Grid (Primary Action First) -->
 			<div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-4 font-sans">
 				<div class="md:col-span-8 relative">
 					<label for="zip-search-input" class="block text-xs font-semibold text-mapa-ink/80 uppercase tracking-wider mb-1.5">
@@ -190,7 +180,6 @@ for (const entry of entries) {
 				</div>
 			</div>
 
-			<!-- Quick Presets Drawer (Secondary Shortcut below Search) -->
 			<details class="mb-6 font-sans text-xs group rounded-xl border border-mapa-contour/70 bg-mapa-canvas/60 px-3.5 py-2.5">
 				<summary class="list-none cursor-pointer flex items-center justify-between gap-2 text-mapa-ink/80 hover:text-mapa-green font-semibold">
 					<span>Quick presets: Major PH cities &amp; hubs (9 shortcuts)</span>
@@ -227,9 +216,7 @@ for (const entry of entries) {
 				</div>
 			</details>
 
-			<!-- Active Inspector Card (Dynamic Details on Selected Code) -->
 			<div id="inspector-card" class="bg-mapa-canvas border border-mapa-contour/80 rounded-xl p-5 mb-6">
-				<!-- Default state placeholder populated by JS -->
 				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 					<div>
 						<div class="flex items-center gap-2 mb-1">
@@ -266,7 +253,6 @@ for (const entry of entries) {
 					</div>
 				</div>
 
-				<!-- Visual 4-Digit Postal Hierarchy Breakdown -->
 				<div class="mt-4 pt-4 border-t border-mapa-contour/50">
 					<span class="font-sans text-[11px] font-bold uppercase tracking-wider text-mapa-clay block mb-2">
 						4-Digit Postal Code Hierarchy Breakdown
@@ -291,7 +277,6 @@ for (const entry of entries) {
 				</div>
 			</div>
 
-			<!-- Search Results Count & Table -->
 			<div>
 				<div class="flex items-center justify-between mb-3 text-xs font-sans">
 					<span id="results-count-text" class="text-mapa-clay font-medium">
@@ -361,7 +346,6 @@ for (const entry of entries) {
 			</div>
 		</div>
 
-		<!-- Regional Directory of 98 Dedicated Province & Metro Manila City Pages -->
 		<section aria-labelledby="zip-directory-heading" class="mb-12">
 			<div class="mb-6">
 				<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
@@ -411,9 +395,7 @@ for (const entry of entries) {
 			</div>
 		</section>
 
-		<!-- COMPREHENSIVE EDITORIAL ARTICLE (phtools.me Style) -->
 		<article class="prose prose-stone max-w-4xl mx-auto font-serif text-mapa-ink pt-6 border-t border-mapa-contour/60">
-			<!-- Article Header -->
 			<div class="mb-10">
 				<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
 					Technical Reference & Addressing Guide
@@ -426,7 +408,6 @@ for (const entry of entries) {
 				</p>
 			</div>
 
-			<!-- Section 1: Anatomy of 4 Digits -->
 			<section class="mb-10 font-sans">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					1. Anatomy of the Philippine 4-Digit Postal Code
@@ -465,7 +446,6 @@ for (const entry of entries) {
 				</div>
 			</section>
 
-			<!-- Section 2: Metro Manila vs Provinces -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					2. Why Metro Manila Has Dozens of Codes While Entire Towns Share One
@@ -486,7 +466,6 @@ for (const entry of entries) {
 				</ul>
 			</section>
 
-			<!-- Section 3: Difference between ZIP Code and PSGC -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					3. ZIP Code vs. PSGC Code: Two Different Government Standards
@@ -530,7 +509,6 @@ for (const entry of entries) {
 				</div>
 			</section>
 
-			<!-- Section 4: Worked Examples & Form Guidelines -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					4. How to Correctly Format Philippine Addresses on Checkout & Visa Forms
@@ -553,7 +531,6 @@ for (const entry of entries) {
 				</div>
 			</section>
 
-			<!-- Section 5: Official Citations & Sources -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					5. Official Citations & Statutory References
@@ -573,7 +550,6 @@ for (const entry of entries) {
 					</li>
 				</ul>
 
-				<!-- Credibility Highlight: College Los Baños / UPLB (4031) vs Los Baños (4030) -->
 				<div class="mt-6 p-4 rounded-xl bg-mapa-rust/10 border border-mapa-rust/30 text-xs sm:text-sm text-mapa-ink/90 leading-relaxed">
 					<div class="flex items-center gap-2 mb-1 text-mapa-rust font-bold text-xs uppercase tracking-wider">
 						<span>Special Postal Designation:</span>
@@ -585,7 +561,6 @@ for (const entry of entries) {
 				</div>
 			</section>
 
-			<!-- Section 6: Editorial Notice & Changelog -->
 			<section class="mb-6 font-sans border-t border-mapa-contour/40 pt-6 text-xs text-mapa-ink/70">
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<span>Maintained by the <strong>mapaPH Civic Cartography Initiative</strong>.</span>
@@ -597,7 +572,6 @@ for (const entry of entries) {
 
 	<Footer />
 
-	<!-- Client Search & Interaction Logic -->
 	<script is:inline define:vars={{ entries, totalCount, locationSlugMap }}>
 		(function () {
 			const searchInput = document.getElementById('zip-search-input');
@@ -608,7 +582,6 @@ for (const entry of entries) {
 			const inspectorCard = document.getElementById('inspector-card');
 			const presetBtns = document.querySelectorAll('.preset-btn');
 
-			// Island zones description map based on first digit
 			const ZONE_DESCRIPTIONS = {
 				'0': { zone: 'Special Entities & Institutions', label: 'Government Agencies / Embassies' },
 				'1': { zone: 'NCR & Central/Northern Luzon', label: 'Metro Manila, Rizal, Bulacan' },
@@ -625,7 +598,6 @@ for (const entry of entries) {
 			let currentQuery = '';
 			let currentRegion = 'ALL';
 
-			// Render active inspector card for selected item
 			function renderInspector(item) {
 				const firstDigit = item.zip.charAt(0);
 				const secondDigit = item.zip.charAt(1);
@@ -699,7 +671,6 @@ for (const entry of entries) {
 				bindCopyButtons(inspectorCard);
 			}
 
-			// Bind copy-to-clipboard functionality
 			function bindCopyButtons(context = document) {
 				const buttons = context.querySelectorAll('.copy-btn');
 				buttons.forEach((btn) => {
@@ -728,7 +699,6 @@ for (const entry of entries) {
 				});
 			}
 
-			// Filter and render table rows
 			function renderTable() {
 				const q = currentQuery.toLowerCase().trim();
 				const reg = currentRegion;
@@ -806,7 +776,6 @@ for (const entry of entries) {
 					})
 					.join('');
 
-				// Bind row click to inspect
 				resultsTbody.querySelectorAll('tr').forEach((row) => {
 					row.addEventListener('click', () => {
 						const id = parseInt(row.getAttribute('data-id'), 10);
@@ -821,7 +790,6 @@ for (const entry of entries) {
 				bindCopyButtons(resultsTbody);
 			}
 
-			// Event listeners
 			searchInput.addEventListener('input', (e) => {
 				currentQuery = e.target.value;
 				clearBtn.classList.toggle('hidden', !currentQuery);
@@ -850,7 +818,6 @@ for (const entry of entries) {
 						clearBtn.classList.remove('hidden');
 						renderTable();
 
-						// Select the first result into inspector
 						const q = val.toLowerCase();
 						const match = entries.find((x) => x.name.toLowerCase().includes(q) || x.location.toLowerCase().includes(q) || x.zip.includes(q));
 						if (match) renderInspector(match);
@@ -867,7 +834,6 @@ for (const entry of entries) {
 				clearBtn.classList.remove('hidden');
 			}
 
-			// Initial render
 			renderTable();
 			bindCopyButtons();
 		})();
