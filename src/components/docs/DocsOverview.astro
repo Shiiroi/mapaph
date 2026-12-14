@@ -1,8 +1,4 @@
 ---
-/**
- * @file DocsOverview.astro
- * @description Overview content listing all mapaPH documentation pages.
- */
 ---
 
 <span
@@ -20,7 +16,6 @@
 	Guides, data references, and documentation for our open-source tools.
 </p>
 
-<!-- SECTION 1: Applications Directory -->
 <div class="mt-10 border-t border-mapa-contour/60 pt-8 flex flex-col gap-10">
 	<div>
 		<h2
@@ -30,7 +25,6 @@
 		</h2>
 
 		<div class="flex flex-col gap-8">
-			<!-- Lens -->
 			<div>
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -60,7 +54,6 @@
 				</a>
 			</div>
 
-			<!-- PSGC Lookup Tool -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -88,7 +81,6 @@
 				</a>
 			</div>
 
-			<!-- Coordinate Converter -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -116,7 +108,6 @@
 				</a>
 			</div>
 
-			<!-- ZIP Code Directory -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -144,7 +135,6 @@
 				</a>
 			</div>
 
-			<!-- Commute Fare Estimator -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -162,7 +152,7 @@
 					</span>
 				</div>
 				<p class="font-sans text-sm text-mapa-ink/80 leading-relaxed">
-					Official LTFRB distance-based passenger fare calculator for Aircon Buses, Ordinary Buses, Modern E-Jeepneys, Traditional Jeepneys, and MRT/LRT with statutory 20% discount rules.
+					Official LTFRB distance-based passenger fare calculator for Aircon Buses, Ordinary Buses, Modern E-Jeepneys, Traditional Jeepneys, Modern UV Express, and Provincial Buses with statutory 20% discount rules.
 				</p>
 				<a
 					href="/tools/fare-calculator"
@@ -172,7 +162,6 @@
 				</a>
 			</div>
 
-			<!-- Walkability & 15-Minute Radius Map -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -200,7 +189,6 @@
 				</a>
 			</div>
 
-			<!-- Metro Manila Rail Transit Map & Fare Guide -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -218,7 +206,7 @@
 					</span>
 				</div>
 				<p class="font-sans text-sm text-mapa-ink/80 leading-relaxed">
-					Interactive station-to-station fare calculator and visualizer for LRT-1, LRT-2, and MRT-3. Computes single ticket fares, beep™ card rates, 20% statutory discounts, travel times, and transfer footbridge instructions.
+					Interactive station-to-station fare calculator and visualizer for LRT-1, LRT-2, and MRT-3. Computes single ticket fares, beep™ card rates, 50% concessionary discounts, travel times, and transfer footbridge instructions.
 				</p>
 				<a
 					href="/tools/rail-transit"
@@ -228,9 +216,33 @@
 				</a>
 			</div>
 
+			<div class="border-t border-mapa-contour/30 pt-6">
+				<div class="flex items-center gap-3 mb-2">
+					<h3 class="text-xl font-bold text-mapa-ink font-serif">
+						<a
+							href="/tools/train-arrival-ph"
+							class="hover:text-mapa-green transition-colors duration-200"
+						>
+							Train Arrival PH (MRT-3, LRT-1 & LRT-2 Tracker)
+						</a>
+					</h3>
+					<span
+						class="font-sans text-[10px] font-bold uppercase tracking-wider bg-mapa-navy/10 text-mapa-navy px-2.5 py-0.5 rounded"
+					>
+						Live Rail Schedule
+					</span>
+				</div>
+				<p class="font-sans text-sm text-mapa-ink/80 leading-relaxed">
+					Manila clock headway estimator and next-3-trains wait cadence across MRT-3, LRT-1, and LRT-2, with gate cutoff checks, optional crowdsourced live rider sightings, and 51 static station schedule pages.
+				</p>
+				<a
+					href="/tools/train-arrival-ph"
+					class="font-sans text-xs font-semibold text-mapa-green hover:underline mt-2 inline-block"
+				>
+					Open Train Arrival PH &rarr;
+				</a>
+			</div>
 
-
-			<!-- Philippine Expressway Toll Calculator -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -258,7 +270,6 @@
 				</a>
 			</div>
 
-			<!-- EDSA Carousel Busway Stop-by-Stop Fare & Route Map -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -286,7 +297,6 @@
 				</a>
 			</div>
 
-			<!-- Philippine Highway Kilometer Post & KM 0 Locator -->
 			<div class="border-t border-mapa-contour/30 pt-6">
 				<div class="flex items-center gap-3 mb-2">
 					<h3 class="text-xl font-bold text-mapa-ink font-serif">
@@ -317,7 +327,6 @@
 	</div>
 </div>
 
-<!-- SECTION 2: Getting Started -->
 <div class="mt-12 border-t border-mapa-contour/60 pt-8">
 	<h2
 		class="text-2xl font-bold text-mapa-ink font-serif mb-6 border-b border-mapa-contour/40 pb-2"
@@ -356,7 +365,6 @@
 	</ol>
 </div>
 
-<!-- SECTION 3: Administrative Geography Glossary -->
 <div class="mt-12 border-t border-mapa-contour/60 pt-8">
 	<h2
 		class="text-2xl font-bold text-mapa-ink font-serif mb-6 border-b border-mapa-contour/40 pb-2"
@@ -446,7 +454,6 @@
 	</dl>
 </div>
 
-<!-- SECTION 4: Developer Integration Example -->
 <div class="mt-12 border-t border-mapa-contour/60 pt-8">
 	<h2
 		class="text-2xl font-bold text-mapa-ink font-serif mb-6 border-b border-mapa-contour/40 pb-2"
@@ -483,7 +490,6 @@ async function fetchBoundaryData() {
 }`}</pre>
 </div>
 
-<!-- SECTION 5: Philippine Spatial & Statistical Standards Summary Matrix -->
 <div class="mt-12 border-t border-mapa-contour/60 pt-8 font-sans">
 	<h2
 		class="text-2xl font-bold text-mapa-ink font-serif mb-4 border-b border-mapa-contour/40 pb-2"
@@ -540,7 +546,6 @@ async function fetchBoundaryData() {
 	</div>
 </div>
 
-<!-- SECTION 6: Academic Citation & Attribution Guidelines -->
 <div class="mt-12 border-t border-mapa-contour/60 pt-8 font-sans">
 	<h2
 		class="text-2xl font-bold text-mapa-ink font-serif mb-4 border-b border-mapa-contour/40 pb-2"
