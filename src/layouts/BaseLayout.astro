@@ -35,8 +35,6 @@ const resolvedOgImage = new URL(ogImage || '/default-og.png', Astro.site || Astr
 		<link rel="icon" type="image/svg+xml" href="/ph.svg" />
 		<meta name="generator" content={Astro.generator} />
 
-		<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-		<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 		<link rel="preconnect" href="https://pub-f9d925e99cc844ad9fac924a16e8f3a3.r2.dev" crossorigin />
 		<link rel="dns-prefetch" href="https://pub-f9d925e99cc844ad9fac924a16e8f3a3.r2.dev" />
 
@@ -46,8 +44,25 @@ const resolvedOgImage = new URL(ogImage || '/default-og.png', Astro.site || Astr
 			<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 		)}
 
+		<!-- Defer AdSense until first interaction to prevent initial-load CLS and mobile JS overhead -->
 		<meta name="google-adsense-account" content="ca-pub-7494033520495523" />
-		<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494033520495523" crossorigin="anonymous"></script>
+		<script is:inline>
+			(() => {
+				let loaded = false;
+				const loadAdsense = () => {
+					if (loaded) return;
+					loaded = true;
+					const s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494033520495523';
+					s.crossOrigin = 'anonymous';
+					document.head.appendChild(s);
+				};
+				['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((evt) => {
+					window.addEventListener(evt, loadAdsense, { once: true, passive: true });
+				});
+			})();
+		</script>
 
 		<title>{title}</title>
 		<meta name="title" content={title} />
