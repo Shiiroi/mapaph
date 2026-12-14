@@ -1,10 +1,4 @@
 ---
-/**
- * @file fare-calculator.astro
- * @description Interactive Philippine public transit fare estimator for buses, modern jeepneys, traditional jeepneys, and trains.
- * Powered by official LTFRB and DOTr statutory fare matrices with distance presets and commuter legal rights guides.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -136,7 +130,6 @@ function computeOfficialFare(modeKey: FareModeKey, km: number, isDiscounted: boo
 	return roundTo25Centavos(finalVal);
 }
 
-// Pre-compute 1 km to 50 km Official LTFRB Fare Matrix Rows for SSR + Interactive Table
 const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 	const km = idx + 1;
 	return {
@@ -262,7 +255,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -292,11 +284,8 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 			</p>
 		</div>
 
-		<!-- Calculator Interface Card -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 shadow-sm mb-12">
-			<!-- Controls: Distance Slider & Passenger Category Toggle (Primary Action First) -->
 			<div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-6 pb-6 border-b border-mapa-contour/60 font-sans">
-				<!-- Left: Prominent Distance Slider & Direct KM Input -->
 				<div class="md:col-span-7 bg-mapa-canvas border-2 border-mapa-green/45 rounded-xl p-4 sm:p-5 shadow-xs">
 					<div class="flex items-center justify-between gap-3 mb-3.5">
 						<div>
@@ -341,7 +330,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 					</div>
 				</div>
 
-				<!-- Right: Passenger Category Switch -->
 				<div class="md:col-span-5 bg-mapa-canvas border border-mapa-contour rounded-xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
 					<div>
 						<span class="block text-xs font-extrabold uppercase tracking-wider text-mapa-ink/85 mb-2.5">
@@ -374,7 +362,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</div>
 
-			<!-- Results Cards Grid: Side-by-Side Fare Comparison -->
 			<div>
 				<div class="flex items-center justify-between mb-4 font-sans text-xs">
 					<span class="font-bold uppercase tracking-wider text-mapa-clay">
@@ -386,7 +373,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 font-sans">
-					<!-- Aircon Bus -->
 					<div class="fare-card p-5 rounded-xl bg-mapa-canvas border border-mapa-contour/90 hover:border-mapa-green/60 transition-all flex flex-col justify-between group shadow-2xs cursor-pointer" data-mode="airconBus">
 						<div>
 							<div class="flex items-center justify-between gap-2 mb-2">
@@ -407,7 +393,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 						</div>
 					</div>
 
-					<!-- Ordinary Bus -->
 					<div class="fare-card p-5 rounded-xl bg-mapa-canvas border border-mapa-contour/90 hover:border-mapa-green/60 transition-all flex flex-col justify-between group shadow-2xs cursor-pointer" data-mode="ordinaryBus">
 						<div>
 							<div class="flex items-center justify-between gap-2 mb-2">
@@ -428,7 +413,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 						</div>
 					</div>
 
-					<!-- Modern Jeepney -->
 					<div class="fare-card p-5 rounded-xl bg-mapa-canvas border border-mapa-contour/90 hover:border-mapa-green/60 transition-all flex flex-col justify-between group shadow-2xs cursor-pointer" data-mode="modernJeep">
 						<div>
 							<div class="flex items-center justify-between gap-2 mb-2">
@@ -449,7 +433,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 						</div>
 					</div>
 
-					<!-- Traditional Jeepney -->
 					<div class="fare-card p-5 rounded-xl bg-mapa-canvas border border-mapa-contour/90 hover:border-mapa-green/60 transition-all flex flex-col justify-between group shadow-2xs cursor-pointer" data-mode="tradJeep">
 						<div>
 							<div class="flex items-center justify-between gap-2 mb-2">
@@ -470,7 +453,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 						</div>
 					</div>
 
-					<!-- Modern UV Express -->
 					<div class="fare-card p-5 rounded-xl bg-mapa-canvas border border-mapa-contour/90 hover:border-mapa-green/60 transition-all flex flex-col justify-between group shadow-2xs cursor-pointer" data-mode="uvExpress">
 						<div>
 							<div class="flex items-center justify-between gap-2 mb-2">
@@ -491,7 +473,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 						</div>
 					</div>
 
-					<!-- Provincial Bus -->
 					<div class="fare-card p-5 rounded-xl bg-mapa-canvas border border-mapa-contour/90 hover:border-mapa-green/60 transition-all flex flex-col justify-between group shadow-2xs cursor-pointer" data-mode="provBus">
 						<div>
 							<div class="flex items-center justify-between gap-2 mb-2">
@@ -513,7 +494,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 					</div>
 				</div>
 
-				<!-- Copy Toast Feedback -->
 				<div id="copy-toast" class="hidden mt-4 p-3 rounded-lg bg-mapa-green/10 border border-mapa-green/30 text-mapa-green font-sans text-xs font-semibold flex items-center justify-between">
 					<div class="flex items-center gap-2">
 						<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -525,7 +505,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</div>
 
-			<!-- Corridor Presets Disclosure (Secondary Shortcuts below Result Cards) -->
 			<details class="group mt-6 pt-5 border-t border-mapa-contour/60 font-sans">
 				<summary class="list-none cursor-pointer flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-mapa-ink/80 hover:text-mapa-green transition-colors">
 					<span>Popular Commuter Corridors (16 official route presets)</span>
@@ -542,7 +521,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 						</div>
 					</div>
 					<div class="flex flex-wrap gap-2 text-xs" id="preset-container">
-						<!-- NCR Corridors -->
 						<button type="button" class="preset-btn px-2.5 py-1 rounded-md bg-mapa-canvas border border-mapa-contour text-mapa-ink/85 hover:border-mapa-green hover:text-mapa-green transition-colors cursor-pointer" data-km="6.5" data-region="ncr">
 							Buendia / Makati ↔ BGC Market! (6.5 km)
 						</button>
@@ -571,7 +549,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 							PITX ↔ Monumento EDSA (28 km)
 						</button>
 
-						<!-- Greater Mega Manila Suburban -->
 						<button type="button" class="preset-btn px-2.5 py-1 rounded-md bg-mapa-canvas border border-mapa-contour text-mapa-ink/85 hover:border-mapa-green hover:text-mapa-green transition-colors cursor-pointer" data-km="14.5" data-region="mega">
 							Bacoor Molino ↔ PITX Terminal (14.5 km)
 						</button>
@@ -585,7 +562,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 							Sta. Rosa Laguna ↔ Alabang Hub (19 km)
 						</button>
 
-						<!-- VisMin Corridors -->
 						<button type="button" class="preset-btn px-2.5 py-1 rounded-md bg-mapa-canvas border border-mapa-contour text-mapa-ink/85 hover:border-mapa-green hover:text-mapa-green transition-colors cursor-pointer" data-km="8" data-region="vismin">
 							Cebu Colon ↔ Mandaue City (8 km)
 						</button>
@@ -599,7 +575,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</details>
 
-			<!-- Dynamic Commute Comparison & Budget Insights Bar -->
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6 pt-5 border-t border-mapa-contour/60 font-sans text-xs">
 				<div class="p-4 rounded-xl bg-mapa-canvas border border-mapa-contour/80 flex flex-col justify-between">
 					<div>
@@ -665,7 +640,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</div>
 
-			<!-- Cash & Change Assistant ("Magkano Sukli Mo?") (Collapsible Disclosure) -->
 			<details class="group mt-6 pt-5 border-t border-mapa-contour/60 font-sans">
 				<summary class="list-none cursor-pointer flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-mapa-ink/80 hover:text-mapa-green transition-colors">
 					<span>Magkano Sukli Mo? (Cash &amp; Exact Change Calculator)</span>
@@ -689,7 +663,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 					</div>
 
 					<div class="grid grid-cols-1 md:grid-cols-12 gap-6 bg-mapa-canvas p-5 rounded-xl border border-mapa-contour/80">
-						<!-- Left: Mode selector & Tendered amount -->
 						<div class="md:col-span-7 space-y-4">
 							<div>
 								<label for="sukli-mode-select" class="block text-[11px] font-bold uppercase tracking-wider text-mapa-clay mb-1.5">
@@ -727,7 +700,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 							</div>
 						</div>
 
-						<!-- Right: Calculated Sukli & Denomination Breakdown -->
 						<div class="md:col-span-5 p-4 rounded-xl bg-mapa-canvas-dark border border-mapa-contour flex flex-col justify-between">
 							<div>
 								<div class="flex items-center justify-between text-[11px] text-mapa-clay mb-1 font-mono">
@@ -759,7 +731,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 			</details>
 		</div>
 
-		<!-- COMPLETE OFFICIAL LTFRB FARE MATRIX TABLE (1 KM TO 50 KM) -->
 		<section id="official-fare-matrix" class="mb-14 font-sans">
 			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-mapa-contour/60">
 				<div>
@@ -792,7 +763,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</div>
 
-			<!-- Summary Tariff Schedule Cards -->
 			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5 text-xs">
 				<div class="p-3 rounded-xl bg-mapa-canvas-dark border border-mapa-contour">
 					<div class="font-bold text-mapa-green">Traditional PUJ</div>
@@ -826,7 +796,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</div>
 
-			<!-- Scrollable Full 1–50 KM Matrix Table -->
 			<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs">
 				<div class="overflow-x-auto max-h-[540px] overflow-y-auto custom-scrollbar">
 					<table class="w-full text-left text-xs border-collapse font-mono">
@@ -883,9 +852,7 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 			</div>
 		</section>
 
-		<!-- COMPREHENSIVE EDITORIAL ARTICLE (phtools.me Style) -->
 		<article class="prose prose-stone max-w-4xl mx-auto font-serif text-mapa-ink pt-6 border-t border-mapa-contour/60">
-			<!-- Article Header -->
 			<div class="mb-10">
 				<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
 					Commuter Guide & Consumer Rights
@@ -898,7 +865,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</p>
 			</div>
 
-			<!-- Section 1: The Piecewise Math -->
 			<section class="mb-10 font-sans">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					1. The Piecewise Math of Philippine Transit Fares
@@ -923,7 +889,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</p>
 			</section>
 
-			<!-- Section 2: Traditional vs Modern Jeepneys -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					2. Traditional Jeepneys vs Modern E-Jeepneys: Why the Price Difference?
@@ -954,7 +919,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</section>
 
-			<!-- Section 3: Rail Transit Tariff Mechanics -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					3. Rail Transit Tariff Structures: LRT-1, LRT-2, and MRT-3
@@ -984,7 +948,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</section>
 
-			<!-- Section 4: Student & Senior Rights -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					4. Your 20% Discount Rights Under Philippine Republic Acts
@@ -1023,7 +986,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</section>
 
-			<!-- Section 5: What to Do If Overcharged -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					5. What to Do If You Are Overcharged or Denied a Discount
@@ -1053,7 +1015,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</section>
 
-			<!-- Section 6: Official Citations, Tariff Schedule & Legal References -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					6. Official Citations, Tariff Schedule &amp; Legal References
@@ -1062,7 +1023,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 					All computations in this tool strictly follow the Land Transportation Franchising and Regulatory Board (LTFRB) nationwide fare schedules implemented on September 28, 2026 under Department of Transportation (DOTr) authorization, including the 25-centavo (₱0.25) final rounding rule.
 				</p>
 
-				<!-- Official LTFRB Land Transport Tariff Schedule (All 11 Classifications) -->
 				<div class="mb-6 rounded-xl border border-mapa-contour bg-mapa-canvas-dark overflow-hidden">
 					<div class="px-4 py-3 border-b border-mapa-contour/60 flex flex-wrap items-center justify-between gap-2">
 						<span class="text-xs font-bold uppercase tracking-wider text-mapa-ink">
@@ -1207,7 +1167,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</ul>
 			</section>
 
-			<!-- Section 7: Frequently Asked Questions -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					7. Frequently Asked Questions on Philippine Commute Fares
@@ -1260,7 +1219,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				</div>
 			</section>
 
-			<!-- Section 8: Editorial Notice -->
 			<section class="mb-6 font-sans border-t border-mapa-contour/40 pt-6 text-xs text-mapa-clay not-prose">
 				<div class="p-5 rounded-2xl bg-mapa-canvas-dark border border-mapa-contour mb-6">
 					<h3 class="font-serif text-base font-bold text-mapa-ink mb-3">
@@ -1293,7 +1251,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 
 	<Footer />
 
-	<!-- Interactive Calculator Client Logic -->
 	<script is:inline define:vars={{ FARE_RATES }}>
 		(function () {
 			const slider = document.getElementById('distance-slider');
@@ -1309,7 +1266,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 			const copyToastMsg = document.getElementById('copy-toast-msg');
 			const btnCopyComparison = document.getElementById('btn-copy-comparison');
 
-			// Ranker Elements
 			const rankerCheapestName = document.getElementById('ranker-cheapest-name');
 			const rankerCheapestDesc = document.getElementById('ranker-cheapest-desc');
 			const rankerCheapestFare = document.getElementById('ranker-cheapest-fare');
@@ -1320,7 +1276,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 			const monthlyModern = document.getElementById('monthly-modern');
 			const monthlyBus = document.getElementById('monthly-bus');
 
-			// Sukli Assistant Elements
 			const sukliModeSelect = document.getElementById('sukli-mode-select');
 			const sukliPassengers = document.getElementById('sukli-passengers');
 			const sukliPassLabel = document.getElementById('sukli-pass-label');
@@ -1474,12 +1429,10 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 					}
 				});
 
-				// Update Side-by-Side Commute Mode Ranker
 				const tradFare = modeFares.tradJeep || 0;
 				const modernFare = modeFares.modernJeep || 0;
 				const airconBusFare = modeFares.airconBus || 0;
 
-				// Cheapest Urban Commuter PUV mode
 				const urbanKeys = ['tradJeep', 'modernJeep', 'ordinaryBus', 'airconBus', 'uvExpress'];
 				const cheapestKey = urbanKeys.reduce((minKey, key) =>
 					modeFares[key] < modeFares[minKey] ? key : minKey
@@ -1508,7 +1461,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				if (monthlyModern) monthlyModern.textContent = `₱${(modernFare * 40).toLocaleString('en-PH', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 				if (monthlyBus) monthlyBus.textContent = `₱${(airconBusFare * 40).toLocaleString('en-PH', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 
-				// Highlight active row in 1–50 km matrix
 				const roundedKm = Math.round(currentKm);
 				document.querySelectorAll('[data-km-row]').forEach((row) => {
 					const rKm = parseInt(row.getAttribute('data-km-row'), 10);
@@ -1519,11 +1471,9 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 					}
 				});
 
-				// Update Sukli assistant
 				updateSukli();
 			}
 
-			// Distance input sync
 			slider.addEventListener('input', (e) => {
 				currentKm = parseFloat(e.target.value);
 				numberInput.value = currentKm;
@@ -1539,7 +1489,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				updateFares();
 			});
 
-			// Discount toggle buttons
 			btnRegular.addEventListener('click', () => {
 				isDiscount = false;
 				btnRegular.classList.add('bg-mapa-green', 'text-white', 'font-semibold', 'shadow-xs');
@@ -1560,7 +1509,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				updateFares();
 			});
 
-			// Preset buttons
 			presetBtns.forEach((btn) => {
 				btn.addEventListener('click', () => {
 					const km = parseFloat(btn.getAttribute('data-km'));
@@ -1573,7 +1521,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				});
 			});
 
-			// Preset Region Filter Tabs
 			presetTabs.forEach((tab) => {
 				tab.addEventListener('click', () => {
 					const filter = tab.getAttribute('data-filter');
@@ -1595,7 +1542,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				});
 			});
 
-			// Sukli controls event listeners
 			if (sukliModeSelect) {
 				sukliModeSelect.addEventListener('change', updateSukli);
 			}
@@ -1636,7 +1582,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				});
 			}
 
-			// Matrix row click & Jump to KM input
 			document.querySelectorAll('[data-km-row]').forEach((row) => {
 				row.addEventListener('click', () => {
 					const km = parseInt(row.getAttribute('data-km-row'), 10);
@@ -1666,7 +1611,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				});
 			}
 
-			// Copy comparison button
 			if (btnCopyComparison) {
 				btnCopyComparison.addEventListener('click', async () => {
 					const catName = isDiscount ? '20% Discounted (Student/Senior/PWD)' : 'Regular Adult';
@@ -1696,7 +1640,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				});
 			}
 
-			// Click fare card to copy breakdown & sync sukli selector
 			fareCards.forEach((card) => {
 				card.addEventListener('click', async () => {
 					const modeKey = card.getAttribute('data-mode');
@@ -1724,7 +1667,6 @@ const KM_MATRIX_ROWS = Array.from({ length: 50 }, (_, idx) => {
 				});
 			});
 
-			// Initial calculation
 			updateFares();
 		})();
 	</script>

@@ -1,11 +1,4 @@
 ---
-/**
- * @file FAQSection.astro
- * @description FAQ section with answers to common questions about the mapaPH hub,
- * focusing on open-source contributions, data practices, privacy, and licensing.
- * Includes interactive details/summary accordion elements and schema.org JSON-LD structured data.
- */
-
 const faqs = [
 	{
 		question: "What is the purpose of mapaPH?",
@@ -39,9 +32,6 @@ const faqs = [
 	},
 ];
 
-// Generate JSON-LD schema objects for structured SEO rich results
-// Why: Providing structured JSON-LD turns our FAQ text additions into rich, search-visible structured content
-// that Google can understand and present as organic rich snippets (collapsible Q&A panels) in search results.
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "FAQPage",
@@ -61,7 +51,6 @@ const jsonLd = {
 	class="bg-mapa-canvas border-t border-mapa-contour/60 py-16 md:py-24 font-serif"
 >
 	<div class="max-w-4xl mx-auto px-6 lg:px-8">
-		<!-- Section Header -->
 		<div class="border-b border-mapa-contour/50 pb-5 mb-8 text-center">
 			<span
 				class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green"
@@ -79,7 +68,6 @@ const jsonLd = {
 			</p>
 		</div>
 
-		<!-- Accordion Q&A list -->
 		<div class="divide-y divide-mapa-contour/50">
 			{
 				faqs.map((faq) => (
@@ -113,10 +101,6 @@ const jsonLd = {
 	</div>
 </section>
 
-<!-- 
-	FAQ JSON-LD Structured Data - Can be placed anywhere in the document (body or head) 
-	as per Google Search specifications. Safe to render inline.
--->
 <script
 	type="application/ld+json"
 	is:inline

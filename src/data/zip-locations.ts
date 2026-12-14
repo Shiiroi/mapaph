@@ -1,10 +1,3 @@
-/**
- * @file zip-locations.ts
- * @description Normalizes Philippine ZIP code entries into 98 canonical geographic directories
- * (81 provinces and 17 Metro Manila NCR cities/municipality) enriched with PSA 2024 census
- * demographics and 10-digit PSGC identifiers.
- */
-
 import zipData from "./philippine-zip-codes.json";
 import psgcData from "./psgc-directory.json";
 
@@ -288,7 +281,7 @@ function extractNameVariants(rawName: string): string[] {
     }
   }
 
-  // Also index common slash-separated or dash-separated aliases (e.g. "Ozamis" vs "Ozamiz")
+  // Map PHLPost spelling variants to their canonical PSA municipality names.
   if (base === "ozamis") variants.add("ozamiz");
   if (base === "gma" || base === "g m a")
     variants.add("general mariano alvarez");
@@ -544,7 +537,6 @@ function buildAllLocations(): ZipLocation[] {
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    // Pre-index normalized names for constituent LGUs
     const lguByNorm = new Map<string, ConstituentLgu>();
     for (const lgu of constituentLgus) {
       const norm = normalizeGeoName(lgu.name);
@@ -627,7 +619,6 @@ function buildAllLocations(): ZipLocation[] {
     });
   }
 
-  // Sort locations by REGION_ORDER then displayName
   initialLocations.sort((a, b) => {
     const idxA = REGION_ORDER.indexOf(a.region);
     const idxB = REGION_ORDER.indexOf(b.region);
@@ -635,7 +626,6 @@ function buildAllLocations(): ZipLocation[] {
     return a.displayName.localeCompare(b.displayName);
   });
 
-  // Populate regionalPeers on every location
   for (const loc of initialLocations) {
     loc.regionalPeers = initialLocations
       .filter((other) => other.region === loc.region && other.slug !== loc.slug)

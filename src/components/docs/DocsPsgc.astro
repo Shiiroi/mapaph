@@ -1,8 +1,4 @@
 ---
-/**
- * @file DocsPsgc.astro
- * @description Reference documentation component explaining the Philippine Standard Geographic Code (PSGC).
- */
 ---
 
 <span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
@@ -17,7 +13,6 @@
 </p>
 
 <div class="mt-10 border-t border-mapa-contour/60 pt-8 space-y-10 font-serif">
-	<!-- SECTION 1: What is PSGC -->
 	<section>
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			What is the PSGC?
@@ -30,7 +25,6 @@
 		</p>
 	</section>
 
-	<!-- SECTION 2: Code Structure & Hierarchy -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			PSGC Code Structure: 9-Digit Legacy vs 10-Digit Standard
@@ -39,7 +33,6 @@
 			Spatial datasets in the Philippines currently use two primary numeric lengths. The PSA introduced the 10-digit standard in 2018 to resolve digit exhaustion in rapidly subdividing municipalities. Developers must support both structures when ingesting spatial archives.
 		</p>
 
-		<!-- Visual Code Breakdown Box -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour/80 rounded-lg p-6 font-sans mb-8">
 			<div class="text-xs uppercase tracking-wider font-bold text-mapa-clay mb-2">Structure Breakdown: Subic, Zambales (Region III)</div>
 			<div class="grid grid-cols-4 gap-2 text-center font-mono font-bold text-sm sm:text-base">
@@ -78,7 +71,6 @@
 		</div>
 	</section>
 
-	<!-- SECTION 3: Administrative Hierarchy Levels -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			Philippine Administrative Levels Under Republic Act No. 7160
@@ -118,7 +110,6 @@
 		</div>
 	</section>
 
-	<!-- SECTION 4: Special Administrative Edge Cases -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			Critical Boundary Cases: NIR, BARMM SGA, and Supreme Court Rulings
@@ -157,7 +148,6 @@
 		</div>
 	</section>
 
-	<!-- SECTION 5: Database Design and Schema Storage -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			Database Schema Design: Storing and Indexing PSGC in PostgreSQL
@@ -195,7 +185,6 @@ WHERE ST_Contains(geom, ST_SetSRID(ST_Point(120.2315, 14.8803), 4326))
 ORDER BY admin_level DESC;`}</pre>
 	</section>
 
-	<!-- SECTION 6: TypeScript Implementation Code -->
 	<section class="border-t border-mapa-contour/40 pt-8">
 		<h2 class="text-2xl font-bold text-mapa-ink font-serif mb-4">
 			TypeScript Utility: Parsing 9-Digit and 10-Digit PSGC Codes

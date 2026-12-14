@@ -1,9 +1,3 @@
-/*
- * @file global.css
- * @description Main site stylesheet. Imports Tailwind CSS styles and defines the custom 
- * earth-toned and cartography-inspired mapaPH color palette tokens under the @theme directive.
- */
-
 @import "tailwindcss";
 
 @theme {
@@ -26,7 +20,6 @@
     scroll-behavior: smooth;
   }
 
-  /* Accessible keyboard focus ring across all interactive elements */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
@@ -38,7 +31,6 @@
   }
 }
 
-/* Custom subtle scrollbars for interactive station/results lists */
 .custom-scrollbar::-webkit-scrollbar,
 .scrollbar-thin::-webkit-scrollbar {
   width: 6px;
@@ -62,7 +54,6 @@
   background: var(--color-mapa-green);
 }
 
-/* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,10 +1,3 @@
-/**
- * @file train-arrival-client.ts
- * @description Client-side interactive controller for Train Arrival PH:
- * Manila clock schedule wait estimation, Next-3-Trains cadence, Origin-to-Destination
- * trip & transfer cutoff checker, and synchronized OpenStreetMap / 2D SVG / Station List views.
- */
-
 import {
   RAIL_LINES,
   STATIONS_DATA,
@@ -902,7 +895,6 @@ export function initTrainArrivalTracker(): void {
   let localSightings: LiveSightingRecord[] = loadLocalPreviewSightings();
   let cooldownUntilMs = 0;
 
-  // Leaflet instance state
   let leafletMap: any = null;
   let trackLayerGroup: any = null;
   let stationLayerGroup: any = null;
@@ -1366,7 +1358,6 @@ export function initTrainArrivalTracker(): void {
         "M";
     }
 
-    // Render Upcoming 3 Trains cadence strip cleanly
     nextSlots.innerHTML = "";
     const labels = ["1st", "2nd", "3rd"];
     for (let i = 0; i < 3; i++) {
@@ -1503,7 +1494,6 @@ export function initTrainArrivalTracker(): void {
         ".";
     }
 
-    // Interchange Connecting Cutoff Box
     if (plan.interchange) {
       const ix = plan.interchange;
       tripInterchangeBox.classList.remove("hidden");
@@ -1652,7 +1642,6 @@ export function initTrainArrivalTracker(): void {
         lineCap: "round",
       }).addTo(trackLayerGroup);
 
-      // Highlight planned Origin -> Destination corridor segment cleanly
       if (isActiveLine && origIdx !== destIdx) {
         const routeVerts = getGeoVerticesSlice(lk, origIdx, destIdx);
         L.polyline(routeVerts, {
@@ -2939,7 +2928,6 @@ export function initTrainArrivalTracker(): void {
     );
   }
 
-  // Event listeners
   document
     .querySelectorAll<HTMLButtonElement>(".line-tab-btn")
     .forEach((btn) => {
@@ -3100,7 +3088,6 @@ export function initTrainArrivalTracker(): void {
     void submitLiveSighting("arriving", "rev");
   });
 
-  // Initial URL hydration
   try {
     const params = new URLSearchParams(window.location.search);
     const qLine = params.get("line") as LineKey | null;

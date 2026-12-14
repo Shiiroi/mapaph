@@ -1,15 +1,8 @@
 ---
-/**
- * @file walkability.astro
- * @description Interactive Philippine Walkability & 15-Minute Pedestrian Catchment Radius Tool.
- * Features Leaflet interactive mapping, dynamic isochrone buffers, commuter step estimators, and urban planning guides.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 
-// Landmark presets with coordinates across key Philippine urban hubs
 const PRESETS = [
 	{ name: 'BGC High Street (Taguig)', lat: 14.5507, lon: 121.0509, desc: 'Master-planned pedestrian commercial spine' },
 	{ name: 'Ayala Triangle (Makati CBD)', lat: 14.5577, lon: 121.0244, desc: 'Central financial district with covered walkways' },
@@ -28,7 +21,6 @@ const PRESETS = [
 	description="Interactive walkability and pedestrian radius calculator for the Philippines. Calculate 5-minute, 10-minute, and 15-minute walking catchment zones, step counts, and urban accessibility on a live map."
 	keywords="Philippine walkability map, 15 minute city Philippines, pedestrian radius calculator, Metro Manila walkability, walking catchment area, BGC walkability, Makati pedestrian walkways, National Building Code sidewalk width, BP 344 accessibility"
 >
-	<!-- Leaflet Stylesheet -->
 	<link
 		rel="stylesheet"
 		href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -113,7 +105,6 @@ const PRESETS = [
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -138,9 +129,7 @@ const PRESETS = [
 			</p>
 		</div>
 
-		<!-- Interactive Map Card -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 shadow-sm mb-12">
-			<!-- Presets Toolbar -->
 			<div class="mb-5 font-sans text-xs">
 				<span class="text-mapa-ink/60 font-medium mr-2">Explore Philippine Urban Centers:</span>
 				<div class="inline-flex flex-wrap gap-2 mt-2 sm:mt-0">
@@ -158,7 +147,6 @@ const PRESETS = [
 				</div>
 			</div>
 
-			<!-- Speed & Mode Controls -->
 			<div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-mapa-contour/60 font-sans text-xs">
 				<div class="flex items-center gap-2">
 					<span class="font-semibold text-mapa-ink/70 uppercase tracking-wider">Walking Pace:</span>
@@ -196,11 +184,9 @@ const PRESETS = [
 				</div>
 			</div>
 
-			<!-- Live Leaflet Map Container -->
 			<div class="relative w-full rounded-xl overflow-hidden border border-mapa-contour shadow-inner">
 				<div id="walk-map" class="w-full h-[460px] bg-mapa-canvas z-0"></div>
 
-				<!-- Floating Coordinates Overlay -->
 				<div class="absolute bottom-3 left-3 z-10 bg-mapa-canvas/90 backdrop-blur-md border border-mapa-contour/80 rounded-lg px-3 py-1.5 font-mono text-[11px] text-mapa-ink shadow-xs flex items-center gap-2">
 					<span class="text-mapa-green font-bold">Center:</span>
 					<span id="coords-display">14.5507° N, 121.0509° E</span>
@@ -215,9 +201,7 @@ const PRESETS = [
 				</div>
 			</div>
 
-			<!-- Catchment Metrics Grid (5, 10, 15 Minutes) -->
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 font-sans">
-				<!-- 5 Min Ring -->
 				<div class="p-5 rounded-xl bg-mapa-canvas border border-mapa-green/40 flex flex-col justify-between shadow-2xs">
 					<div>
 						<div class="flex items-center justify-between gap-2 mb-1.5">
@@ -247,7 +231,6 @@ const PRESETS = [
 					</div>
 				</div>
 
-				<!-- 10 Min Ring -->
 				<div class="p-5 rounded-xl bg-mapa-canvas border border-mapa-navy/40 flex flex-col justify-between shadow-2xs">
 					<div>
 						<div class="flex items-center justify-between gap-2 mb-1.5">
@@ -277,7 +260,6 @@ const PRESETS = [
 					</div>
 				</div>
 
-				<!-- 15 Min Ring -->
 				<div class="p-5 rounded-xl bg-mapa-canvas border border-mapa-rust/40 flex flex-col justify-between shadow-2xs">
 					<div>
 						<div class="flex items-center justify-between gap-2 mb-1.5">
@@ -309,9 +291,7 @@ const PRESETS = [
 			</div>
 		</div>
 
-		<!-- COMPREHENSIVE EDITORIAL ARTICLE (phtools.me Style) -->
 		<article class="prose prose-stone max-w-4xl mx-auto font-serif text-mapa-ink pt-6 border-t border-mapa-contour/60">
-			<!-- Article Header -->
 			<div class="mb-10">
 				<span class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-green">
 					Urban Mobility & Pedestrian Rights
@@ -324,7 +304,6 @@ const PRESETS = [
 				</p>
 			</div>
 
-			<!-- Section 1: The 15-Minute City in PH -->
 			<section class="mb-10 font-sans">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					1. What is the 15-Minute City Concept in the Philippine Setting?
@@ -348,7 +327,6 @@ const PRESETS = [
 				</ul>
 			</section>
 
-			<!-- Section 2: Statutory Sidewalk Standards -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					2. Statutory Sidewalk Widths: What Philippine Law Requires
@@ -391,7 +369,6 @@ const PRESETS = [
 				</p>
 			</section>
 
-			<!-- Section 3: Pedestrian Level of Service (PLOS) -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					3. Pedestrian Level of Service (PLOS) in Philippine Urban Planning
@@ -415,7 +392,6 @@ const PRESETS = [
 				</div>
 			</section>
 
-			<!-- Section 4: The Heat Index Factor -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					4. The Heat Index Factor: Microclimate and Thermal Comfort
@@ -440,7 +416,6 @@ const PRESETS = [
 				</div>
 			</section>
 
-			<!-- Section 5: Health Benefits & Commuter Calories -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					5. Public Health Impact: Steps and Calorie Expenditure
@@ -455,7 +430,6 @@ const PRESETS = [
 				</ul>
 			</section>
 
-			<!-- Section 6: Official Citations -->
 			<section class="mb-10 font-sans border-t border-mapa-contour/40 pt-8">
 				<h3 class="font-serif text-2xl font-bold text-mapa-ink mb-4">
 					6. Official Statutory Citations
@@ -480,7 +454,6 @@ const PRESETS = [
 
 	<Footer />
 
-	<!-- Leaflet JS from CDN -->
 	<script
 		is:inline
 		src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -488,7 +461,6 @@ const PRESETS = [
 		crossorigin=""
 	></script>
 
-	<!-- Interactive Map Client Logic -->
 	<script is:inline>
 		(function () {
 			let currentLat = 14.5507;
@@ -510,20 +482,17 @@ const PRESETS = [
 			const paceBtns = document.querySelectorAll('.pace-btn');
 			const presetBtns = document.querySelectorAll('.preset-btn');
 
-			// Initialize Leaflet Map
 			const map = L.map('walk-map', {
 				center: [currentLat, currentLon],
 				zoom: 15,
 				zoomControl: true
 			});
 
-			// 100% Free OpenStreetMap clean raster tiles (Zero API key required)
 			L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 				attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 				maxZoom: 19
 			}).addTo(map);
 
-			// Custom Leaflet Green Pin Marker
 			const customIcon = L.divIcon({
 				className: 'custom-walk-pin',
 				html: `
@@ -538,7 +507,6 @@ const PRESETS = [
 				icon: customIcon
 			}).addTo(map);
 
-			// Concentric Circles
 			let circle5, circle10, circle15;
 
 			function drawCircles() {
@@ -548,12 +516,10 @@ const PRESETS = [
 				const r10 = Math.round(mPerMin * 10);
 				const r15 = Math.round(mPerMin * 15);
 
-				// Remove old circles if they exist
 				if (circle5) map.removeLayer(circle5);
 				if (circle10) map.removeLayer(circle10);
 				if (circle15) map.removeLayer(circle15);
 
-				// Draw 15 min outer ring (rust tint)
 				circle15 = L.circle([currentLat, currentLon], {
 					radius: r15,
 					color: '#9E391A',
@@ -563,7 +529,6 @@ const PRESETS = [
 					fillOpacity: 0.08
 				}).addTo(map);
 
-				// Draw 10 min middle ring (navy tint)
 				circle10 = L.circle([currentLat, currentLon], {
 					radius: r10,
 					color: '#1B2A4A',
@@ -573,7 +538,6 @@ const PRESETS = [
 					fillOpacity: 0.12
 				}).addTo(map);
 
-				// Draw 5 min inner ring (green tint)
 				circle5 = L.circle([currentLat, currentLon], {
 					radius: r5,
 					color: '#3D5A45',
@@ -582,12 +546,11 @@ const PRESETS = [
 					fillOpacity: 0.18
 				}).addTo(map);
 
-				// Update metrics display
 				dist5El.textContent = `${r5} meters`;
 				dist10El.textContent = `${r10} meters`;
 				dist15El.textContent = r15 >= 1000 ? `${(r15 / 1000).toFixed(2)} kilometers` : `${r15} meters`;
 
-				// Steps calculation: ~0.75m average stride length
+				// 0.75m average stride length assumption.
 				const steps5 = Math.round(r5 / 0.75);
 				const steps10 = Math.round(r10 / 0.75);
 				const steps15 = Math.round(r15 / 0.75);
@@ -596,7 +559,7 @@ const PRESETS = [
 				steps10El.textContent = `~${steps10.toLocaleString()} steps`;
 				steps15El.textContent = `~${steps15.toLocaleString()} steps`;
 
-				// Calories calculation: ~0.04 kcal per step
+				// 0.04 kcal per step assumption.
 				cal5El.textContent = `~${Math.round(steps5 * 0.04)} kcal`;
 				cal10El.textContent = `~${Math.round(steps10 * 0.04)} kcal`;
 				cal15El.textContent = `~${Math.round(steps15 * 0.04)} kcal`;
@@ -604,7 +567,6 @@ const PRESETS = [
 				coordsDisplay.textContent = `${currentLat.toFixed(4)}° N, ${currentLon.toFixed(4)}° E`;
 			}
 
-			// Map click listener
 			map.on('click', (e) => {
 				currentLat = e.latlng.lat;
 				currentLon = e.latlng.lng;
@@ -612,7 +574,6 @@ const PRESETS = [
 				drawCircles();
 			});
 
-			// Marker drag listener
 			marker.on('dragend', (e) => {
 				const pos = e.target.getLatLng();
 				currentLat = pos.lat;
@@ -620,7 +581,6 @@ const PRESETS = [
 				drawCircles();
 			});
 
-			// Pace buttons
 			paceBtns.forEach((btn) => {
 				btn.addEventListener('click', () => {
 					paceBtns.forEach((b) => {
@@ -634,7 +594,6 @@ const PRESETS = [
 				});
 			});
 
-			// Preset buttons
 			presetBtns.forEach((btn) => {
 				btn.addEventListener('click', () => {
 					const lat = parseFloat(btn.getAttribute('data-lat'));
@@ -649,7 +608,6 @@ const PRESETS = [
 				});
 			});
 
-			// Copy coordinates button
 			copyCoordsBtn.addEventListener('click', async () => {
 				const text = `${currentLat.toFixed(6)}, ${currentLon.toFixed(6)}`;
 				try {
@@ -663,7 +621,6 @@ const PRESETS = [
 				}
 			});
 
-			// Initial render
 			drawCircles();
 		})();
 	</script>

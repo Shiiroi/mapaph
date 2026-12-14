@@ -1,15 +1,5 @@
-/**
- * @file audit-content.mjs
- * @description Post-build content-depth audit. Counts the prose a reader actually sees on each
- * built page (inside <main>, excluding scripts, styles, nav, footer, form controls and dropdown
- * options) and fails when a tool or docs page falls below MIN_WORDS.
- *
- * Why: AdSense rejected the site for "low value content". Interactive widgets carry almost no
- * readable text, so a page can look substantial while giving reviewers very little to read.
- * This check stops a thin page from shipping unnoticed.
- *
- * Usage: pnpm build && node scripts/audit-content.mjs [--min=800]
- */
+// Post-build word-count and emdash check (`pnpm build && node scripts/audit-content.mjs [--min=800]`).
+// Prevents thin-content rejections on interactive tool pages that otherwise have little visible prose.
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 

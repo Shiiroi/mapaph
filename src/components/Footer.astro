@@ -1,9 +1,4 @@
 ---
-/**
- * @file Footer.astro
- * @description Main footer layout categorizing tools, references, legal notes, and contact channels.
- */
-
 import pkg from "../../package.json";
 
 const currentYear = new Date().getFullYear();
@@ -12,7 +7,6 @@ const currentYear = new Date().getFullYear();
 <footer class="bg-mapa-green border-t border-mapa-clay/30 text-mapa-canvas">
 	<div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 md:py-16">
 		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
-			<!-- Column 1: Branding -->
 			<div class="flex flex-col gap-3">
 				<a
 					href="/"
@@ -28,7 +22,6 @@ const currentYear = new Date().getFullYear();
 				<p class="font-sans text-xs text-mapa-canvas/60 mt-1">
 					© {currentYear} mapaPH. <span class="text-mapa-canvas/45 select-none font-medium ml-1.5">v{pkg.version}</span>
 				</p>
-				<!-- Social Channels -->
 				<div class="flex items-center gap-3 mt-1">
 					<a
 						href="https://www.facebook.com/share/16LuySJAGLA/?mibextid=wwXIfr"
@@ -69,7 +62,6 @@ const currentYear = new Date().getFullYear();
 				</div>
 			</div>
 
-			<!-- Column 2: Tools & Utilities -->
 			<div class="flex flex-col gap-3.5">
 				<h4
 					class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-clay"
@@ -141,7 +133,6 @@ const currentYear = new Date().getFullYear();
 				</ul>
 			</div>
 
-			<!-- Column 3: Documentation & Guides -->
 			<div class="flex flex-col gap-3.5">
 				<h4
 					class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-clay"
@@ -187,7 +178,6 @@ const currentYear = new Date().getFullYear();
 				</ul>
 			</div>
 
-			<!-- Column 4: Legal & Community -->
 			<div class="flex flex-col gap-3.5">
 				<h4
 					class="font-sans text-xs font-bold uppercase tracking-wider text-mapa-clay"

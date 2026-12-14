@@ -54,13 +54,13 @@ Read [README.md](./README.md#project-structure) for the full folder breakdown.
 
 Key directories:
 
-- `src/pages/tools/`: Built-in mapping and commuter utilities, including `zip-codes/[slug].astro`
+- `src/pages/tools/`: Built-in mapping and commuter utilities, including `zip-codes/[slug].astro` and `train-arrival-ph/[slug].astro`
 - `src/components/docs/` and `src/pages/docs/`: Technical documentation guides and route wrappers
-- `src/data/`: Static Philippine ZIP code, PSGC, and rail datasets
+- `src/data/`: Static Philippine ZIP code, PSGC, and rail datasets (`rail-lines.ts`, `rail-station-pages.ts`, `zip-locations.ts`)
 - `src/scripts/`: Client-side interactive application logic
 - `src/layouts/`: Shared page layout shells
 - `scripts/`: Data synchronization and post-build content audit scripts
-- `supabase/migrations/`: SQL schemas for Phase 2 live telemetry
+- `supabase/migrations/`: SQL migration and RLS policies for crowdsourced train sightings (`rail_sightings`)
 
 ## Reporting Issues
 

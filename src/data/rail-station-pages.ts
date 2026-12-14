@@ -1,9 +1,3 @@
-/**
- * @file rail-station-pages.ts
- * @description Precomputed static route data, SEO slugs, and cross-line interchange
- * mappings for all 51 MRT-3, LRT-1, and LRT-2 station schedule pages.
- */
-
 import {
   ALL_STATIONS,
   RAIL_LINES,

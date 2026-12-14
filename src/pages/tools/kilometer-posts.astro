@@ -1,15 +1,8 @@
 ---
-/**
- * @file kilometer-posts.astro
- * @description Interactive Philippine Highway Kilometer Post & KM 0 Marker Locator.
- * Features DPWH milestone post visualizations, highway corridor milestone search, KM 0 regional origins (Luneta, Marawi, Cebu, Iloilo, Bataan), and dual schematic & geographic maps.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 
-// Regional KM 0 Origin Benchmarks with Authentic Official Registries
 const KM_ZERO_ORIGINS = [
 	{
 		id: 'luzon',
@@ -83,7 +76,6 @@ const KM_ZERO_ORIGINS = [
 	}
 ];
 
-// Major Philippine Highway Corridors with Concrete Milestone Data
 const HIGHWAY_CORRIDORS = [
 	{
 		id: 'macarthur',
@@ -258,7 +250,6 @@ const HIGHWAY_CORRIDORS = [
 	description="Interactive locator and visualizer for Philippine Department of Public Works and Highways (DPWH) concrete kilometer posts and official Kilometer Zero monuments. Search milestone markers along MacArthur Highway, Maharlika Highway, Marilaque Highway (Rizal), Manila East Road, Aguinaldo Highway, Kennon Road, and the Bataan Death March."
 	keywords="Philippine kilometer post finder, KM 0 Manila Luneta, Philippine highway markers, DPWH kilometer posts, Marilaque highway km posts, Manila East Road Rizal, MacArthur Highway km posts, Maharlika Highway km markers, Bataan Death March km markers, distance from Luneta KM 0, how to read Philippine KM posts"
 >
-	<!-- Leaflet Stylesheet -->
 	<link
 		rel="stylesheet"
 		href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -314,7 +305,6 @@ const HIGHWAY_CORRIDORS = [
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 text-mapa-ink">
-		<!-- Header Breadcrumb & Tag -->
 		<div class="mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -344,7 +334,6 @@ const HIGHWAY_CORRIDORS = [
 			</p>
 		</div>
 
-		<!-- Regional KM 0 Origin Benchmark Switcher Cards -->
 		<section class="mb-10 font-sans">
 			<div class="flex items-center justify-between pb-2 mb-4 border-b border-mapa-contour/50">
 				<div>
@@ -383,7 +372,6 @@ const HIGHWAY_CORRIDORS = [
 				))}
 			</div>
 
-			<!-- Active Origin Detail Banner -->
 			<div id="origin-detail-banner" class="mt-4 p-5 rounded-2xl bg-mapa-canvas-dark border border-mapa-contour/80 shadow-xs">
 				<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-mapa-contour/50 pb-4 mb-3">
 					<div>
@@ -436,18 +424,14 @@ const HIGHWAY_CORRIDORS = [
 			</div>
 		</section>
 
-		<!-- Main Interactive Tool Section: 2 Columns (Controls + Concrete Post 3D/SVG Visualizer & Dual Visualizer) -->
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12 font-sans">
 			
-			<!-- Left Column: Highway Corridor Selector, KM Post Slider, and Concrete Milestone Visualizer (5 cols) -->
 			<div class="lg:col-span-5 flex flex-col gap-6">
-				<!-- Control Panel Card -->
 				<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 shadow-xs">
 					<h2 class="text-lg font-serif font-bold text-mapa-ink border-b border-mapa-contour/50 pb-3 mb-5">
 						Milestone Post Inspector
 					</h2>
 
-					<!-- Select Highway Corridor -->
 					<div class="space-y-4">
 						<div>
 							<label for="corridor-select" class="block text-xs font-bold uppercase tracking-wider text-mapa-clay mb-1.5">
@@ -465,7 +449,6 @@ const HIGHWAY_CORRIDORS = [
 							</select>
 						</div>
 
-						<!-- Milestone Slider & Direct KM Input -->
 						<div>
 							<div class="flex items-center justify-between mb-1.5">
 								<label for="km-slider" class="text-xs font-bold uppercase tracking-wider text-mapa-clay">
@@ -501,22 +484,18 @@ const HIGHWAY_CORRIDORS = [
 						</div>
 					</div>
 
-					<!-- Visual Concrete Milestone Post (Graphic Representation) -->
 					<div class="mt-6 p-6 rounded-2xl bg-gradient-to-b from-mapa-canvas to-mapa-canvas-dark border border-mapa-contour flex flex-col items-center justify-center">
 						<span class="text-[10px] font-bold uppercase tracking-wider text-mapa-clay mb-3">
 							DPWH Standard Concrete Marker
 						</span>
 
-						<!-- Concrete Post Graphic Container -->
 						<div class="relative w-44 bg-mapa-canvas rounded-t-3xl border-4 border-mapa-contour shadow-md flex flex-col items-center overflow-hidden">
-							<!-- Rounded Top Arch Cap -->
 							<div class="w-full bg-mapa-canvas-dark py-2 border-b-2 border-mapa-contour text-center">
 								<div id="post-dest-name" class="font-sans font-extrabold text-mapa-ink text-xs tracking-wider">
 									ANGELES 17
 								</div>
 							</div>
 
-							<!-- Center Post Body with Kilometer Text -->
 							<div class="py-6 px-4 text-center">
 								<div class="text-[11px] font-extrabold tracking-widest text-mapa-muted">KM</div>
 								<div id="post-km-number" class="text-4xl font-extrabold text-mapa-ink font-mono tracking-tight">
@@ -524,7 +503,6 @@ const HIGHWAY_CORRIDORS = [
 								</div>
 							</div>
 
-							<!-- Red DPWH Concrete Base Band -->
 							<div class="w-full bg-mapa-rust text-white text-center py-1.5 font-mono text-[10px] font-bold border-t-2 border-mapa-rust">
 								<span id="post-road-code">N2 &bull; DPWH REGION III</span>
 							</div>
@@ -535,7 +513,6 @@ const HIGHWAY_CORRIDORS = [
 						</p>
 					</div>
 
-					<!-- Computed Marker Location Details -->
 					<div id="active-marker-card" class="mt-5 p-4 rounded-xl bg-mapa-canvas border border-mapa-contour text-xs space-y-2.5">
 						<div class="flex items-center justify-between border-b border-mapa-contour/50 pb-2">
 							<span class="text-[10px] font-bold uppercase tracking-wider text-mapa-clay">Location Status</span>
@@ -568,9 +545,7 @@ const HIGHWAY_CORRIDORS = [
 				</div>
 			</div>
 
-			<!-- Right Column: Dual Visualizer (Schematic Milestone Chain vs Geographic Map) (7 cols) -->
 			<div class="lg:col-span-7 flex flex-col gap-4">
-				<!-- Visualizer Controls: View Mode Switcher -->
 				<div class="flex items-center justify-between bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-3.5 shadow-2xs">
 					<div class="flex items-center gap-2">
 						<span class="text-xs font-bold uppercase tracking-wider text-mapa-clay pl-2">Display View:</span>
@@ -598,7 +573,6 @@ const HIGHWAY_CORRIDORS = [
 					</div>
 				</div>
 
-				<!-- VIEW 1: Schematic Milestone Chain Container -->
 				<div id="schematic-view-container" class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 shadow-xs overflow-hidden">
 					<div class="flex items-center justify-between pb-3 mb-4 border-b border-mapa-contour/50">
 						<div>
@@ -614,7 +588,6 @@ const HIGHWAY_CORRIDORS = [
 						</span>
 					</div>
 
-					<!-- Milestone Chain Nodes -->
 					<div id="milestone-chain-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-2 custom-scrollbar">
 						{HIGHWAY_CORRIDORS[0].markers.map((marker) => (
 							<div
@@ -648,7 +621,6 @@ const HIGHWAY_CORRIDORS = [
 					</div>
 				</div>
 
-				<!-- VIEW 2: Geographic Leaflet Map Container -->
 				<div id="geo-view-container" class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-4 shadow-xs hidden">
 					<div class="flex items-center justify-between pb-3 mb-2 border-b border-mapa-contour/50">
 						<div>
@@ -661,13 +633,11 @@ const HIGHWAY_CORRIDORS = [
 						</div>
 					</div>
 
-					<!-- Map Div -->
 					<div id="km-map" class="w-full h-[580px] rounded-xl overflow-hidden border border-mapa-contour/60"></div>
 				</div>
 			</div>
 		</div>
 
-		<!-- Educational Guide: How to Read a Philippine Kilometer Post -->
 		<section class="mb-14 font-sans">
 			<div class="border-b border-mapa-contour/50 pb-3 mb-6">
 				<h2 class="text-2xl font-serif font-bold text-mapa-ink">
@@ -716,7 +686,6 @@ const HIGHWAY_CORRIDORS = [
 				</div>
 			</div>
 
-			<!-- Technical Engineering Specifications -->
 			<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 shadow-2xs space-y-4 text-xs font-sans text-mapa-ink/85">
 				<h3 class="font-serif font-bold text-base text-mapa-ink">
 					DPWH Standard Engineering Specifications (DGCS Volume 4)
@@ -729,7 +698,6 @@ const HIGHWAY_CORRIDORS = [
 				</p>
 			</div>
 
-			<!-- Regional KM 0 Benchmark Reference Table -->
 			<div class="mt-8 bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 shadow-2xs text-xs font-sans">
 				<h3 class="font-serif font-bold text-base text-mapa-ink mb-2">
 					Summary Table of Philippine Kilometer Zero (KM 0) Geodetic Origins
@@ -784,7 +752,6 @@ const HIGHWAY_CORRIDORS = [
 			</div>
 		</section>
 
-		<!-- Frequently Asked Questions (FAQ) Section -->
 		<section class="border-t border-mapa-contour/50 pt-10 font-sans">
 			<h2 class="text-2xl font-serif font-bold text-mapa-ink mb-6">
 				Frequently Asked Questions About Philippine Kilometer Markers
@@ -821,7 +788,6 @@ const HIGHWAY_CORRIDORS = [
 			</div>
 		</section>
 
-		<!-- Official References & Statutory Sources -->
 		<section class="border-t border-mapa-contour/50 pt-10 font-sans mt-10">
 			<h2 class="text-2xl font-serif font-bold text-mapa-ink mb-4">
 				Official References & Data Sources
@@ -885,7 +851,6 @@ const HIGHWAY_CORRIDORS = [
 
 	<Footer />
 
-	<!-- Leaflet Bundle Script -->
 	<script
 		src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
 		integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
@@ -893,7 +858,6 @@ const HIGHWAY_CORRIDORS = [
 		is:inline
 	></script>
 
-	<!-- Interactive Client Logic -->
 	<script is:inline define:vars={{ KM_ZERO_ORIGINS, HIGHWAY_CORRIDORS }}>
 		document.addEventListener('DOMContentLoaded', () => {
 			const corridorSelect = document.getElementById('corridor-select');
@@ -920,7 +884,6 @@ const HIGHWAY_CORRIDORS = [
 			const schematicContainer = document.getElementById('schematic-view-container');
 			const geoContainer = document.getElementById('geo-view-container');
 
-			// Origin card elements
 			const originCards = document.querySelectorAll('.origin-select-card');
 			const originBannerTitle = document.getElementById('origin-banner-title');
 			const originBannerLocation = document.getElementById('origin-banner-location');
@@ -932,7 +895,6 @@ const HIGHWAY_CORRIDORS = [
 			let mapMarkers = [];
 			let corridorPolyline = null;
 
-			// Corridor Lookup Map
 			const corridorsMap = new Map();
 			HIGHWAY_CORRIDORS.forEach(c => corridorsMap.set(c.id, c));
 
@@ -985,12 +947,10 @@ const HIGHWAY_CORRIDORS = [
 
 				if (!marker) return;
 
-				// Update 3D concrete milestone post representation
 				postKmNumber.textContent = marker.km.toString();
 				postDestName.textContent = marker.destTop || `${marker.town.toUpperCase()}`;
 				postRoadCode.textContent = `${corridor.name.split('(')[0].trim().toUpperCase()} • DPWH MILESTONE`;
 
-				// Update card details
 				markerTownBadge.textContent = `${marker.town}, ${marker.prov}`;
 				markerLandmark.textContent = marker.landmark;
 				markerRouteCode.textContent = corridor.name.split('(')[0].trim();
@@ -1007,7 +967,6 @@ const HIGHWAY_CORRIDORS = [
 					}
 				}
 
-				// Highlight active schematic node
 				document.querySelectorAll('.chain-node').forEach(node => {
 					const nodeKm = parseInt(node.getAttribute('data-km'), 10);
 					if (nodeKm === marker.km) {
@@ -1017,7 +976,6 @@ const HIGHWAY_CORRIDORS = [
 					}
 				});
 
-				// Highlight map marker
 				if (leafletMap) {
 					mapMarkers.forEach(({ km, markerObj }) => {
 						if (km === marker.km) {
@@ -1086,7 +1044,6 @@ const HIGHWAY_CORRIDORS = [
 			function renderMapCorridor(corridor) {
 				if (!leafletMap) return;
 
-				// Clear existing markers
 				mapMarkers.forEach(m => leafletMap.removeLayer(m.markerObj));
 				mapMarkers = [];
 				if (corridorPolyline) leafletMap.removeLayer(corridorPolyline);
@@ -1153,7 +1110,6 @@ const HIGHWAY_CORRIDORS = [
 				renderMapCorridor(getCurrentCorridor());
 			}
 
-			// Origin card switcher
 			originCards.forEach(card => {
 				card.addEventListener('click', () => {
 					const originId = card.getAttribute('data-origin-id');
@@ -1187,7 +1143,6 @@ const HIGHWAY_CORRIDORS = [
 				});
 			});
 
-			// Controls listeners
 			corridorSelect.addEventListener('change', () => {
 				kmSlider.value = 0;
 				kmNumberInput.value = 0;
@@ -1204,7 +1159,6 @@ const HIGHWAY_CORRIDORS = [
 				updateMarkerUI();
 			});
 
-			// View switchers
 			btnViewSchematic.addEventListener('click', () => {
 				btnViewSchematic.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-mapa-green text-white shadow-2xs transition-all cursor-pointer';
 				btnViewGeo.className = 'px-3 py-1.5 text-xs font-medium rounded-lg text-mapa-ink/70 hover:text-mapa-ink transition-all cursor-pointer';
@@ -1227,7 +1181,6 @@ const HIGHWAY_CORRIDORS = [
 				}, 100);
 			});
 
-			// Initial setup
 			updateCorridorUI();
 		});
 	</script>

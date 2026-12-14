@@ -1,10 +1,4 @@
 ---
-/**
- * @file rail-transit.astro
- * @description Interactive Metro Manila Rail Transit Map, Station-to-Station Fare Calculator, and Transfer Guide.
- * Covers LRT-1 (Green), LRT-2 (Purple), and MRT-3 (Blue) with official DOTr/LRTA fare tables, travel times, and transfer paths.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -16,7 +10,6 @@ import {
 	TRANSFER_HUBS
 } from '../../data/rail-lines';
 
-// Official Station-to-Station Fare Matrices for SSR & Client Lookup
 const MRT3_STATIONS = STATIONS_DATA.mrt3;
 const LRT1_STATIONS = STATIONS_DATA.lrt1;
 const LRT2_STATIONS = STATIONS_DATA.lrt2;
@@ -59,7 +52,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 	description="Interactive Metro Manila train map and station-to-station fare calculator for LRT-1, LRT-2, and MRT-3. Calculate single journey and beep card fares, travel times, transfer points, and operating hours."
 	keywords="MRT 3 fare calculator, LRT 1 fare matrix, LRT 2 fare table, Metro Manila train map, MRT station list, LRT transfer stations, beep card fares, Doroteo Jose Recto transfer, EDSA Taft transfer, Cubao MRT LRT walkway, train operating hours Manila"
 >
-	<!-- Leaflet Stylesheet -->
 	<link
 		rel="stylesheet"
 		href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -168,7 +160,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-12 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -193,12 +184,9 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			</p>
 		</div>
 
-		<!-- Main 2-Column App Grid -->
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 			
-			<!-- Left Column: Interactive Map & Station Explorer (7 cols) -->
 			<div class="lg:col-span-7 flex flex-col gap-6 font-sans">
-				<!-- Station Click Target Selector & Journey Status Bar -->
 				<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-4 shadow-xs flex flex-col gap-3">
 					<div class="flex flex-wrap items-center justify-between gap-3">
 						<div class="flex items-center gap-2 flex-wrap">
@@ -240,7 +228,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						</button>
 					</div>
 
-					<!-- Active Route Summary Ribbon -->
 					<div class="bg-mapa-canvas border border-mapa-contour rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
 						<div class="flex items-center gap-2 flex-wrap">
 							<span class="font-bold text-mapa-green flex items-center gap-1.5 bg-mapa-green/10 px-2.5 py-1 rounded-md border border-mapa-green/25">
@@ -263,9 +250,7 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					</div>
 				</div>
 
-				<!-- Dual-Mode Network Visualizer -->
 				<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs flex flex-col">
-					<!-- Visualizer Header Bar -->
 					<div class="p-3.5 border-b border-mapa-contour/50 flex flex-wrap items-center justify-between gap-3 bg-mapa-canvas">
 						<div class="flex items-center gap-2">
 							<span class="text-xs font-bold uppercase tracking-wider text-mapa-muted">Display:</span>
@@ -294,7 +279,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 							</div>
 						</div>
 
-						<!-- Line Filter Toggles -->
 						<div class="flex items-center gap-1 text-xs">
 							<button
 								type="button"
@@ -330,7 +314,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						</div>
 					</div>
 
-					<!-- VIEW 1: Station List View Container -->
 					<div id="rail-list-container" class="p-4 bg-mapa-canvas-dark">
 						<div class="flex items-center justify-between pb-2 mb-3 border-b border-mapa-contour/50 text-xs">
 							<span class="text-mapa-muted">
@@ -341,9 +324,7 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 							</span>
 						</div>
 
-						<!-- Scrollable Station Sequence Strip -->
 						<div class="relative pl-7 pr-1 py-2 max-h-[560px] overflow-y-auto space-y-2.5 custom-scrollbar">
-							<!-- Static Station Rows Grouped with Connected Timeline Segments -->
 							{ALL_STATIONS.map((st) => {
 								const isFirstInLine = st.indexInLine === 0;
 								const isLastInLine = st.indexInLine === STATIONS_DATA[st.lineKey].length - 1;
@@ -376,7 +357,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 												<div class="rail-track-bottom absolute left-[-16px] top-1/2 bottom-[-12px] w-1.5 bg-mapa-contour transition-colors z-0"></div>
 											)}
 
-											<!-- Circle Track Node -->
 											<div
 												class="rail-track-circle absolute left-[-23px] top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-mapa-canvas-dark border-2 flex items-center justify-center group-hover:scale-110 transition-transform z-10 shadow-2xs"
 												style={`border-color: ${LINE_COLORS[st.lineKey]};`}
@@ -387,13 +367,11 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 												></div>
 											</div>
 
-											<!-- Station Description -->
 											<div class="flex flex-col ml-2.5 pr-2 min-w-0">
 												<div class="flex items-center gap-1.5 flex-wrap">
 													<span class="font-serif font-bold text-sm text-mapa-ink group-hover:text-mapa-green transition-colors">
 														{st.name}
 													</span>
-													<!-- Active Selection Badge Container -->
 													<span id={`rail-badge-${st.id}`} class="station-status-badge hidden text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-2xs"></span>
 												</div>
 
@@ -416,7 +394,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 												)}
 											</div>
 
-											<!-- 1-Click Action Buttons -->
 											<div class="flex items-center gap-1.5 shrink-0 ml-2">
 												<button
 													type="button"
@@ -442,7 +419,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						</div>
 					</div>
 
-					<!-- VIEW 2: 2D Schematic Network Diagram (SVG, inspired by user reference) -->
 					<div id="rail-schematic-container" class="hidden bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs">
 						<div class="px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-mapa-ink/70 border-b border-mapa-contour/50 bg-mapa-canvas">
 							<span>Tap any station dot to set it as your <strong id="diagram-target-label">Boarding</strong> point. Click stations to calculate trip.</span>
@@ -463,16 +439,13 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						</div>
 					</div>
 
-					<!-- VIEW 3: OpenStreetMap Geo View Container (Hidden initially) -->
 					<div id="rail-geo-container" class="hidden">
-						<!-- Leaflet Map Canvas -->
 						<div
 							id="rail-map"
 							class="w-full h-[520px] bg-mapa-canvas z-0 relative"
 							aria-label="Interactive Metro Manila rail transit map"
 						></div>
 
-						<!-- Map Legend & Attribution -->
 						<div class="p-3.5 bg-mapa-canvas border-t border-mapa-contour/50 flex flex-wrap items-center justify-between text-xs text-mapa-ink/70 gap-2">
 							<div class="flex items-center gap-3">
 								<span class="inline-flex items-center gap-1">
@@ -499,7 +472,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					</div>
 				</div>
 
-				<!-- Major Transfer Hubs Cards -->
 				<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-5 shadow-xs">
 					<h3 class="font-serif text-lg font-bold text-mapa-ink mb-3">
 						Key Metro Manila Rail Interchange Points
@@ -534,16 +506,13 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</div>
 
-			<!-- Right Column: Fare Calculator & Itinerary (5 cols) -->
 			<div class="lg:col-span-5 flex flex-col gap-6 font-sans">
 				
-				<!-- Calculator Input Card -->
 				<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 shadow-xs">
 					<h2 class="font-serif text-xl font-bold text-mapa-ink mb-4 pb-2 border-b border-mapa-contour/50">
 						Station-to-Station Route Planner
 					</h2>
 
-					<!-- Origin Selection -->
 					<div class="mb-4">
 						<label for="origin-select" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-mapa-green mb-1.5">
 							<span class="w-2 h-2 rounded-full bg-mapa-green"></span>
@@ -554,12 +523,10 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 							class="w-full bg-mapa-canvas border border-mapa-contour rounded-xl px-3.5 py-2.5 text-sm font-medium text-mapa-ink focus:outline-none focus:ring-2 focus:ring-mapa-green"
 						>
 							<optgroup label="LRT Line 1 (Green)">
-								<!-- Populated dynamically via JS -->
 							</optgroup>
 						</select>
 					</div>
 
-					<!-- Swap Button -->
 					<div class="flex justify-center -my-1 relative z-10">
 						<button
 							id="swap-stations-btn"
@@ -574,7 +541,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						</button>
 					</div>
 
-					<!-- Destination Selection -->
 					<div class="mb-5">
 						<label for="destination-select" class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-mapa-navy mb-1.5">
 							<span class="w-2 h-2 rounded-full bg-mapa-navy"></span>
@@ -584,11 +550,9 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 							id="destination-select"
 							class="w-full bg-mapa-canvas border border-mapa-contour rounded-xl px-3.5 py-2.5 text-sm font-medium text-mapa-ink focus:outline-none focus:ring-2 focus:ring-mapa-navy"
 						>
-							<!-- Populated dynamically via JS -->
 						</select>
 					</div>
 
-					<!-- Discount Switch -->
 					<div class="bg-mapa-canvas border border-mapa-contour/70 rounded-xl p-3.5 mb-5 flex items-center justify-between gap-3">
 						<div>
 							<div class="text-xs font-bold text-mapa-ink">
@@ -604,10 +568,8 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						</label>
 					</div>
 
-					<!-- Results Panel -->
 					<div id="results-card" class="bg-mapa-canvas border border-mapa-contour rounded-xl p-4 flex flex-col gap-4">
 						
-						<!-- Fare Summary Header -->
 						<div class="flex items-center justify-between pb-3 border-b border-mapa-contour/40">
 							<div>
 								<span class="text-[11px] font-bold uppercase tracking-wider text-mapa-muted">
@@ -630,7 +592,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 							</div>
 						</div>
 
-						<!-- Metric Badges: Time, Stations, Distance -->
 						<div class="grid grid-cols-3 gap-2 text-center">
 							<div class="bg-mapa-canvas-dark border border-mapa-contour/50 rounded-lg p-2">
 								<span class="block text-[10px] uppercase font-bold text-mapa-muted">Travel Time</span>
@@ -646,22 +607,17 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 							</div>
 						</div>
 
-						<!-- Transfer Alert (hidden when same line) -->
 						<div id="transfer-callout" class="hidden p-3 rounded-lg bg-mapa-rust/10 border border-mapa-rust/25 text-xs text-mapa-ink leading-relaxed">
-							<!-- Populated via JS -->
 						</div>
 
-						<!-- Step-by-Step Route Legs -->
 						<div class="pt-2">
 							<span class="text-[11px] font-bold uppercase tracking-wider text-mapa-muted block mb-2">
 								Journey Step-by-Step
 							</span>
 							<div id="route-steps-list" class="space-y-2 text-xs">
-								<!-- Populated dynamically via JS -->
 							</div>
 						</div>
 
-						<!-- Copy Rail Fare Button -->
 						<button
 							id="btn-copy-rail-fare"
 							type="button"
@@ -675,7 +631,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					</div>
 				</div>
 
-				<!-- Popular Commuter Routes Quick Selector (Collapsible Disclosure) -->
 				<details class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-4 sm:p-5 shadow-xs group">
 					<summary class="list-none cursor-pointer flex items-center justify-between gap-2">
 						<h3 class="text-xs font-bold uppercase tracking-wider text-mapa-clay group-hover:text-mapa-green transition-colors">
@@ -727,7 +682,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					</div>
 				</details>
 
-				<!-- Lines Overview Badge Grid -->
 				<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-5 shadow-xs">
 					<h3 class="text-xs font-bold uppercase tracking-wider text-mapa-clay mb-3">
 						Lines At A Glance
@@ -754,7 +708,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			</div>
 		</div>
 
-		<!-- Official Station-to-Station Rail Fare Matrices Section (MRT-3, LRT-1, LRT-2) -->
 		<section id="rail-fare-matrix" class="mt-14 font-sans">
 			<div class="border-b border-mapa-contour/50 pb-4 mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
 				<div>
@@ -774,7 +727,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					</p>
 				</div>
 
-				<!-- Line & Ticket Type Switchers -->
 				<div class="flex flex-wrap items-center gap-2 shrink-0">
 					<div class="inline-flex rounded-xl bg-mapa-canvas-dark p-1 border border-mapa-contour text-xs font-bold">
 						<button
@@ -826,7 +778,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</div>
 
-			<!-- 1. MRT-3 Official Fare Matrix (13×13) -->
 			<div id="rmat-panel-mrt3" class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs">
 				<div class="px-4 py-2.5 bg-mapa-canvas border-b border-mapa-contour flex flex-wrap items-center justify-between gap-2 text-xs">
 					<span class="font-bold text-mapa-ink">DOTr MRT LINE 3 OFFICIAL FARE MATRIX (North Avenue &harr; Taft Avenue)</span>
@@ -877,7 +828,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</div>
 
-			<!-- 2. LRT-1 Official Fare Matrix (25×25) -->
 			<div id="rmat-panel-lrt1" class="hidden bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs">
 				<div class="px-4 py-2.5 bg-mapa-canvas border-b border-mapa-contour flex flex-wrap items-center justify-between gap-2 text-xs">
 					<span class="font-bold text-mapa-ink">LRMC LRT LINE 1 OFFICIAL FARE MATRIX (FPJ / Roosevelt &harr; Dr. Santos / Cavite Ext.)</span>
@@ -928,7 +878,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</div>
 
-			<!-- 3. LRT-2 Official Fare Matrix (13×13) -->
 			<div id="rmat-panel-lrt2" class="hidden bg-mapa-canvas-dark border border-mapa-contour rounded-2xl overflow-hidden shadow-xs">
 				<div class="px-4 py-2.5 bg-mapa-canvas border-b border-mapa-contour flex flex-wrap items-center justify-between gap-2 text-xs">
 					<span class="font-bold text-mapa-ink">LRTA LRT LINE 2 OFFICIAL FARE MATRIX (Recto &harr; Antipolo)</span>
@@ -980,10 +929,8 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			</div>
 		</section>
 
-		<!-- Comprehensive Editorial & Regulatory Reference Section -->
 		<article class="mt-16 max-w-4xl mx-auto font-sans border-t border-mapa-contour/60 pt-12 space-y-10">
 			
-			<!-- Section 1: Official Fare Formulas -->
 			<section>
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink tracking-tight mb-4">
 					1. Official DOTr & LRTA Fare Determination Matrices
@@ -1032,7 +979,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</p>
 			</section>
 
-			<!-- Section 2: Concessionary 50% Discounts -->
 			<section>
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink tracking-tight mb-4">
 					2. Concessionary 50% Discount Rights (Students, Seniors, PWDs)
@@ -1062,7 +1008,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</section>
 
-			<!-- Section 3: beep Card Commuter Guide -->
 			<section>
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink tracking-tight mb-4">
 					3. beep™ Card Rules, Expiration, and Reloading
@@ -1083,7 +1028,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</ul>
 			</section>
 
-			<!-- Section 4: Baggage, Bicycles & Commuter Etiquette -->
 			<section>
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink tracking-tight mb-4">
 					4. Luggage Limits, Folding Bicycles, and Security Regulations
@@ -1101,7 +1045,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</section>
 
-			<!-- Section 5: Official Statutory Citations & Concessionaire Reference Sources -->
 			<section class="border-t border-mapa-contour/60 pt-8 mt-4">
 				<h2 class="font-serif text-2xl font-bold text-mapa-ink tracking-tight mb-4">
 					5. Official Statutory Citations & Authority Reference Sources
@@ -1176,7 +1119,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				</div>
 			</section>
 
-			<!-- Related Transit Scheduling & Fallback Guides -->
 			<section class="p-5 rounded-2xl bg-mapa-canvas-dark border border-mapa-contour mt-8">
 				<h2 class="font-serif text-lg font-bold text-mapa-ink mb-3">
 					Related Metro Manila Schedules &amp; Busway Alternatives
@@ -1198,7 +1140,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 
 	<Footer />
 
-	<!-- Leaflet JS from CDN -->
 	<script
 		is:inline
 		src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -1206,7 +1147,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 		crossorigin=""
 	></script>
 
-	<!-- Interactive Station & Fare Logic -->
 	<script is:inline define:vars={{ SHARED_STATIONS_DATA: STATIONS_DATA, SHARED_LINE_COLORS: LINE_COLORS, SHARED_ALL_STATIONS: ALL_STATIONS }}>
 		(function () {
 			const STATIONS_DATA = SHARED_STATIONS_DATA;
@@ -1217,7 +1157,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				return ALL_STATIONS.find(s => s.id === id);
 			}
 
-			// DOM Elements
 			const originSelect = document.getElementById('origin-select');
 			const destSelect = document.getElementById('destination-select');
 			const discountToggle = document.getElementById('discount-toggle');
@@ -1251,7 +1190,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			const diagramSvg = document.getElementById('rail-diagram-svg');
 			const diagramTargetLabel = document.getElementById('diagram-target-label');
 
-			// Current active click target mode: 'origin' or 'dest'
 			let currentTargetMode = 'origin';
 
 			function setTargetMode(mode) {
@@ -1279,7 +1217,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			targetOriginBtn?.addEventListener('click', () => setTargetMode('origin'));
 			targetDestBtn?.addEventListener('click', () => setTargetMode('dest'));
 
-			// Populate dropdowns with organized groups
 			function populateDropdowns() {
 				const groups = [
 					{ key: 'lrt1', label: 'LRT Line 1 (Green)' },
@@ -1302,21 +1239,18 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					});
 				});
 
-				// Defaults: MRT-3 North Avenue to MRT-3 Taft Avenue
 				originSelect.value = 'mrt3_north';
 				destSelect.value = 'mrt3_taft';
 			}
 
 			populateDropdowns();
 
-			// Public handler to set station
 			window.setTransitStation = function (stationId, type) {
 				const st = getStationById(stationId);
 				if (!st) return;
 
 				if (type === 'origin') {
 					originSelect.value = stationId;
-					// Automatically prompt destination next
 					setTargetMode('dest');
 					if (clickHintEl) {
 						clickHintEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-mapa-navy shrink-0"></span><span>Boarding set to <strong>${st.name}</strong>. Now select your <strong>Destination</strong> station.</span>`;
@@ -1328,16 +1262,13 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				if (leafletMap) leafletMap.closePopup();
 			};
 
-			// Leaflet Map state (100% Free OpenStreetMap - Zero API key)
 			let leafletMap = null;
 			let linePolylines = {};
 			let stationMarkers = {};
 			let activeRoutePolyline = null;
 			let isMapInitialized = false;
 
-			// Intermediate waypoints between consecutive stations so the drawn geo line follows the
-			// real alignment (EDSA, Taft Ave, Aurora Blvd). Hand-traced from OpenStreetMap; expect
-			// tens of meters of error, not survey-grade.
+			// Hand-traced OSM corridor waypoints (~10m accuracy, not survey grade).
 			const GEO_WAYPOINTS = {
 				'lrt1_fpj>lrt1_balintawak': [[14.6572, 121.0130]],
 				'lrt1_balintawak>lrt1_monumento': [[14.6565, 120.9945]],
@@ -1352,7 +1283,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				'lrt2_katipunan>lrt2_santolan': [[14.6335, 121.0775], [14.6285, 121.0820]]
 			};
 
-			// Ordered vertices per line: { id | null, ll }
 			function geoVertices(lineKey) {
 				const out = [];
 				const list = STATIONS_DATA[lineKey];
@@ -1377,7 +1307,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				return v.slice(a, b + 1).map(p => p.ll);
 			}
 
-			// ---------- Network diagram (SVG, not to scale) ----------
 			const DIAGRAM_LINES = {
 				lrt1: [
 					['lrt1_fpj', 460, 108], ['lrt1_balintawak', 347, 108], [null, 220, 108], ['lrt1_monumento', 220, 128],
@@ -1472,7 +1401,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				if (!diagramSvg) return;
 				diagramSvg.innerHTML = '';
 
-				// Dedicated high-contrast crisp canvas background
 				diagramSvg.appendChild(svgEl('rect', { width: '100%', height: '100%', rx: '16', fill: '#F7F3E9', stroke: '#E5D9C3', 'stroke-width': '2' }));
 
 				const gLines = svgEl('g', { id: 'dg-lines' });
@@ -1520,7 +1448,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.setTransitStation(st.id, currentTargetMode); } });
 					gStations.appendChild(g);
 
-					// Labels: LRT-1 reads on the left, MRT-3 on the right, LRT-2 along its diagonal
 					if (st.id === 'lrt2_cubao') return; // shares the Araneta Center-Cubao label with MRT-3
 					const name = shortName(st);
 					if (st.lineKey === 'lrt1') {
@@ -1545,7 +1472,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				diagramSvg.appendChild(gLabels);
 			}
 
-			// Re-style the diagram for the current journey (called from calculateRoute)
 			function updateDiagram(route, originId, destId) {
 				if (!diagramSvg) return;
 				const gRoute = diagramSvg.querySelector('#dg-route');
@@ -1558,7 +1484,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					if (leg.type === 'ride') {
 						const slice = diagramSlice(leg.line, leg.from.id, leg.to.id);
 						if (slice.length < 2) return;
-						// Orient so the path always runs in line order; roundedPath handles bends
 						gRoute.appendChild(svgEl('path', { d: roundedPath(slice), fill: 'none', stroke: '#9E391A', 'stroke-width': 16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.95 }));
 						gRoute.appendChild(svgEl('path', { d: roundedPath(slice), fill: 'none', stroke: DIAGRAM_LINE_COLORS[leg.line] || LINE_COLORS[leg.line], 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
 					} else {
@@ -1589,7 +1514,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					scrollWheelZoom: true
 				});
 
-				// 100% Free OpenStreetMap raster tiles (Zero API key required)
 				L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 					attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 					maxZoom: 19
@@ -1642,9 +1566,7 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				isMapInitialized = true;
 			}
 
-			// View switcher: List View / Schematic View / Geo View.
-			// All three render from the same selection state, so switching is instant and the
-			// current journey is always redrawn (the geo map used to show nothing until re-selected).
+			// All three views read the same selection state so switching redraws the active journey.
 			const VIEW_ON = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-mapa-green text-white shadow-2xs transition-all cursor-pointer';
 			const VIEW_OFF = 'px-3 py-1.5 text-xs font-medium rounded-lg text-mapa-ink/70 hover:text-mapa-ink transition-all cursor-pointer';
 
@@ -1684,13 +1606,11 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			btnViewSchematic?.addEventListener('click', () => setView('schematic'));
 			btnViewGeo?.addEventListener('click', () => setView('geo'));
 
-			// Line Filter Tabs
 			const lineTabs = document.querySelectorAll('.rail-line-tab');
 			lineTabs.forEach(tab => {
 				tab.addEventListener('click', () => {
 					const lineFilter = tab.getAttribute('data-line');
 
-					// Update tab styles
 					lineTabs.forEach(t => {
 						t.classList.remove('bg-mapa-ink', 'text-white', 'border-mapa-ink');
 						t.classList.add('bg-mapa-canvas', 'text-mapa-ink', 'border-mapa-contour');
@@ -1698,7 +1618,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					tab.classList.remove('bg-mapa-canvas', 'text-mapa-ink', 'border-mapa-contour');
 					tab.classList.add('bg-mapa-ink', 'text-white', 'border-mapa-ink');
 
-					// Filter schematic rows and group headers in List View
 					document.querySelectorAll('.station-row-wrapper').forEach(wrapper => {
 						const rowLine = wrapper.getAttribute('data-line');
 						if (lineFilter === 'all' || rowLine === lineFilter) {
@@ -1708,7 +1627,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						}
 					});
 
-					// Filter schematic diagram SVG elements if present
 					if (diagramSvg) {
 						diagramSvg.querySelectorAll('[data-line]').forEach(el => {
 							const elLine = el.getAttribute('data-line');
@@ -1720,7 +1638,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 						});
 					}
 
-					// Filter geo map layers if initialized
 					if (leafletMap) {
 						['lrt1', 'mrt3', 'lrt2'].forEach(key => {
 							const shouldShow = (lineFilter === 'all' || key === lineFilter);
@@ -1740,11 +1657,9 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				});
 			});
 
-			// Wire station row clicks and quick action buttons
 			document.querySelectorAll('.rail-station-row').forEach(row => {
 				const stId = row.getAttribute('data-station-id');
 
-				// Clicking entire row sets according to active currentTargetMode
 				row.addEventListener('click', (e) => {
 					// Don't duplicate if clicked on inner action buttons
 					if (e.target.closest('.btn-board-quick') || e.target.closest('.btn-alight-quick')) return;
@@ -1764,14 +1679,12 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				});
 			});
 
-			// Official Fare Calculation Helpers
 			function calcSingleLineFare(lineKey, distanceKm, stationCount) {
 				let beepFare = 16;
 				let sjtFare = 20;
 
 				if (lineKey === 'mrt3') {
-					// Official DOTr MRT-3 Fare Matrix (dotrmrt3.gov.ph/fare-matrix.pdf):
-					// 1–2 stops: ₱13 | 3–4 stops: ₱16 | 5–7 stops: ₱20 | 8–10 stops: ₱24 | 11–12 stops: ₱28
+					// DOTr MRT-3 stops-based tiers: 1-2: ₱13, 3-4: ₱16, 5-7: ₱20, 8-10: ₱24, 11-12: ₱28.
 					if (stationCount <= 2) {
 						beepFare = 13;
 					} else if (stationCount <= 4) {
@@ -1785,16 +1698,10 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					}
 					sjtFare = beepFare;
 				} else if (lineKey === 'lrt1') {
-					// Official LRMC LRT-1 Fare Matrix (Effective April 2, 2025 across all 25 stations):
-					// ₱16.25 boarding base + ₱1.47/km
-					// End-to-end FPJ to Dr. Santos (24.5 km): ₱52.00 Stored Value (Beep) / ₱55.00 SJT
 					beepFare = 16.25 + (distanceKm * 1.47);
 					beepFare = Math.min(52, Math.max(16, Math.round(beepFare)));
 					sjtFare = Math.min(55, Math.max(20, Math.ceil(beepFare / 5) * 5));
 				} else if (lineKey === 'lrt2') {
-					// Official LRTA LRT-2 Fare Matrix:
-					// ₱13.29 boarding base + ₱1.21/km
-					// End-to-end Recto to Antipolo (16.8 km): ₱33.00 Beep / ₱35.00 SJT
 					beepFare = 13.29 + (distanceKm * 1.21);
 					beepFare = Math.min(33, Math.max(14, Math.round(beepFare)));
 					sjtFare = Math.min(35, Math.max(15, Math.ceil(beepFare / 5) * 5));
@@ -1803,11 +1710,9 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				return { beepFare, sjtFare };
 			}
 
-			// Graph Theory Dijkstra Engine for Metro Manila Transit Network
 			const GRAPH_ADJ = {};
 			ALL_STATIONS.forEach(s => { GRAPH_ADJ[s.id] = []; });
 
-			// Intra-line edges (consecutive stations along rail lines)
 			Object.keys(STATIONS_DATA).forEach(lineKey => {
 				const list = STATIONS_DATA[lineKey];
 				for (let i = 0; i < list.length - 1; i++) {
@@ -1874,7 +1779,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 
 				if (distances[goalId] === Infinity) return null;
 
-				// Reconstruct path
 				const path = [];
 				let curr = goalId;
 				while (curr) {
@@ -1882,7 +1786,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					curr = prev[curr];
 				}
 
-				// Parse into itinerary legs
 				const legs = [];
 				let currentLeg = null;
 
@@ -1933,7 +1836,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				return { path, totalTime: distances[goalId], legs };
 			}
 
-			// Synchronize Schematic Badges, Track Segments & Route Highlights
 			function updateSchematicHighlights(routeResult, originId, destId) {
 				const pathSet = new Set(routeResult?.path || []);
 				const transferStations = new Set();
@@ -1955,7 +1857,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					const trackTop = rowEl.querySelector('.rail-track-top');
 					const trackBottom = rowEl.querySelector('.rail-track-bottom');
 
-					// Reset track segments
 					if (trackTop) {
 						trackTop.className = 'rail-track-top absolute left-[-16px] top-[-12px] bottom-1/2 w-1.5 bg-mapa-contour transition-colors z-0';
 					}
@@ -1984,7 +1885,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					}
 				});
 
-				// Highlight connecting track segments along traversed rail legs
 				if (routeResult?.legs) {
 					routeResult.legs.forEach(leg => {
 						if (leg.type === 'ride' && leg.stations.length >= 2) {
@@ -1996,13 +1896,11 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 								const rowB = document.getElementById(`rail-node-${sB.id}`);
 
 								if (sA.indexInLine < sB.indexInLine) {
-									// Southbound / ascending index
 									rowA?.querySelector('.rail-track-bottom')?.classList.remove('bg-mapa-contour');
 									rowA?.querySelector('.rail-track-bottom')?.classList.add(lineColor);
 									rowB?.querySelector('.rail-track-top')?.classList.remove('bg-mapa-contour');
 									rowB?.querySelector('.rail-track-top')?.classList.add(lineColor);
 								} else {
-									// Northbound / descending index
 									rowA?.querySelector('.rail-track-top')?.classList.remove('bg-mapa-contour');
 									rowA?.querySelector('.rail-track-top')?.classList.add(lineColor);
 									rowB?.querySelector('.rail-track-bottom')?.classList.remove('bg-mapa-contour');
@@ -2014,7 +1912,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				}
 			}
 
-			// Main Routing Algorithm
 			function calculateRoute() {
 				const originId = originSelect.value;
 				const destId = destSelect.value;
@@ -2028,11 +1925,9 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 
 				const hasDiscount = discountToggle.checked;
 
-				// Update Summary Ribbon
 				if (summaryOriginEl) summaryOriginEl.textContent = origin.name;
 				if (summaryDestEl) summaryDestEl.textContent = dest.name;
 
-				// Handle Same Station Edge Case
 				if (origin.id === dest.id) {
 					fareBeepEl.textContent = '₱0.00';
 					fareSjtEl.textContent = '₱0.00';
@@ -2047,15 +1942,12 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					return;
 				}
 
-				// Find shortest path via Dijkstra
 				const route = findShortestTransitRoute(origin.id, dest.id);
 				if (!route) return;
 
-				// Update Schematic Visual Highlights and Track Segments
 				updateSchematicHighlights(route, origin.id, dest.id);
 				updateDiagram(route, origin.id, dest.id);
 
-				// Reset / update Geo Map markers if initialized
 				if (leafletMap) {
 					if (activeRoutePolyline) {
 						leafletMap.removeLayer(activeRoutePolyline);
@@ -2077,7 +1969,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					stationMarkers[dest.id]?.setStyle({ radius: 9, fillColor: '#1B2A4A', weight: 4 });
 				}
 
-				// Compute Total Metrics across all legs
 				let totalBeepFare = 0;
 				let totalSjtFare = 0;
 				let totalStops = 0;
@@ -2145,7 +2036,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					}
 				});
 
-				// Final Discount Calculations (50% DOTr / LRTA / LRMC concessionary rate)
 				const finalBeep = hasDiscount ? (totalBeepFare * 0.5) : totalBeepFare;
 				const finalSjt = hasDiscount ? (totalSjtFare * 0.5) : totalSjtFare;
 				const roundedTime = Math.round(totalTravelTime);
@@ -2160,7 +2050,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 					summaryMetricEl.textContent = `${totalStops} stops • ₱${finalBeep.toFixed(2)}`;
 				}
 
-				// Transfer alert notification
 				if (transferWalkCount > 0) {
 					transferCalloutEl.classList.remove('hidden');
 					transferCalloutEl.innerHTML = `
@@ -2190,7 +2079,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				}
 			}
 
-			// Event Listeners
 			originSelect.addEventListener('change', calculateRoute);
 			destSelect.addEventListener('change', calculateRoute);
 			discountToggle.addEventListener('change', calculateRoute);
@@ -2205,7 +2093,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			swapBtn.addEventListener('click', swapStations);
 			quickSwapBtn?.addEventListener('click', swapStations);
 
-			// Presets
 			document.querySelectorAll('.preset-btn').forEach(btn => {
 				btn.addEventListener('click', () => {
 					const orig = btn.getAttribute('data-origin');
@@ -2218,7 +2105,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				});
 			});
 
-			// Official Station-to-Station Rail Fare Matrix Switchers (MRT-3 / LRT-1 / LRT-2 & Beep / SJT / 50% Disc)
 			const rmatLineMrt3 = document.getElementById('rmat-line-mrt3');
 			const rmatLineLrt1 = document.getElementById('rmat-line-lrt1');
 			const rmatLineLrt2 = document.getElementById('rmat-line-lrt2');
@@ -2269,7 +2155,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 			rmatRateSjt?.addEventListener('click', () => setRmatRate('sjt'));
 			rmatRateDisc?.addEventListener('click', () => setRmatRate('disc'));
 
-			// Copy Rail Fare Button
 			const btnCopyRailFare = document.getElementById('btn-copy-rail-fare');
 			const btnCopyRailFareText = document.getElementById('btn-copy-rail-fare-text');
 
@@ -2300,7 +2185,6 @@ const LRT2_MATRIX = LRT2_STATIONS.map((stA, i) =>
 				}
 			});
 
-			// Initial Calculation
 			calculateRoute();
 		})();
 	</script>

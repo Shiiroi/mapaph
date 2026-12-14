@@ -1,27 +1,20 @@
 ---
-/**
- * @file HeroSection.astro
- * @description Above-the-fold landing showcase with optimized background asset for LCP performance.
- */
-
 import { Image } from 'astro:assets';
 import heroBg from '../assets/hero-bg.png';
 ---
 
 <section class="relative overflow-hidden">
-	<!-- BACKGROUND LAYER -->
 	<div class="absolute inset-0 -z-20">
 		<Image src={heroBg} class="w-full h-full object-cover" alt="" loading="eager" fetchpriority="high" />
 	</div>
 
-	<!-- Mix-blend overlay to deepen colors toward mapa-ink, ensuring foreground text contrast remains legible -->
+	<!-- Darken background image so foreground text keeps contrast -->
 	<div
 		class="absolute inset-0 -z-10 bg-mapa-ink/45 mix-blend-multiply"
 		aria-hidden="true"
 	>
 	</div>
 
-	<!-- CONTENT -->
 	<div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 sm:py-28 font-serif">
 		<div class="max-w-2xl">
 			
@@ -38,7 +31,6 @@ import heroBg from '../assets/hero-bg.png';
 				Explore interactive civic cartography tools, official PSGC geographic code lookups, coordinate converters, and open Philippine GIS datasets.
 			</p>
 
-			<!-- Buttons: Explore Tools and Docs -->
 			<div class="mt-10 flex flex-wrap gap-4 font-sans text-sm">
 				<a
 					href="#tools"

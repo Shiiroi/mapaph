@@ -1,9 +1,4 @@
 ---
-/**
- * @file index.astro
- * @description Central directory of mapaPH tools and mapping utilities.
- */
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -48,7 +43,6 @@ import Footer from '../../components/Footer.astro';
 	<Navbar />
 
 	<main id="main-content" class="max-w-7xl mx-auto px-6 lg:px-8 py-14 text-mapa-ink">
-		<!-- Header -->
 		<div class="max-w-3xl mb-8">
 			<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-sans text-mapa-muted mb-3">
 				<a href="/" class="hover:text-mapa-green transition-colors">Home</a>
@@ -66,7 +60,6 @@ import Footer from '../../components/Footer.astro';
 			</p>
 		</div>
 
-		<!-- Instant Search & Category Filter Bar -->
 		<div class="bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-4 sm:p-5 mb-8 font-sans shadow-2xs">
 			<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
 				<div class="relative flex-1">
@@ -98,15 +91,12 @@ import Footer from '../../components/Footer.astro';
 			</div>
 		</div>
 
-		<!-- Empty State when no tools match -->
 		<div id="tools-empty-state" class="hidden bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-10 text-center font-sans mb-8">
 			<p class="text-base font-bold text-mapa-ink">No matching tools found</p>
 			<p class="text-xs text-mapa-muted mt-1">Try searching for another keyword or switching the category filter back to "All".</p>
 		</div>
 
-		<!-- Tools Grid -->
 		<div id="tools-directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
-			<!-- Tool 1: PSGC Lookup -->
 			<div data-tool-card data-cat="civic" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -139,7 +129,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 2: Coordinates Converter -->
 			<div data-tool-card data-cat="geodetic" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -172,7 +161,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 3: ZIP Code Lookup -->
 			<div data-tool-card data-cat="civic" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -205,7 +193,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 4: Commute Fare Estimator -->
 			<div data-tool-card data-cat="transit" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -238,7 +225,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 5: Walkability & 15-Minute City Map -->
 			<div data-tool-card data-cat="transit" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -271,7 +257,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 6: Metro Manila Rail Transit Map & Fare Guide -->
 			<div data-tool-card data-cat="transit" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -304,7 +289,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 7: Train Arrival PH (MRT-3, LRT-1, LRT-2 Crowdsourced & Schedule Tracker) -->
 			<div data-tool-card data-cat="transit" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -337,7 +321,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 8: Philippine Expressway Toll Calculator -->
 			<div data-tool-card data-cat="transit" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -370,7 +353,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 9: EDSA Carousel Busway -->
 			<div data-tool-card data-cat="transit" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -403,7 +385,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Tool 10: Kilometer Posts & KM 0 Locator -->
 			<div data-tool-card data-cat="geodetic" class="relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -436,7 +417,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</div>
 
-			<!-- Flagship Application: Lens -->
 			<div data-tool-card data-cat="civic" class="md:col-span-2 relative bg-mapa-canvas-dark border border-mapa-contour rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-mapa-green/60 transition-all group shadow-xs">
 				<div>
 					<div class="flex items-center justify-between gap-2 mb-3">
@@ -470,9 +450,7 @@ import Footer from '../../components/Footer.astro';
 			</div>
 		</div>
 
-		<!-- Technical Architecture & Reference Guide -->
 		<article class="mt-16 pt-12 border-t border-mapa-contour/60 max-w-5xl mx-auto font-sans space-y-12">
-			<!-- Section 1: Technical Comparison Matrix -->
 			<section>
 				<span class="text-xs font-bold uppercase tracking-wider text-mapa-green">
 					Technical Specifications
@@ -566,7 +544,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</section>
 
-			<!-- Section 2: Multi-Tool Workflows -->
 			<section class="border-t border-mapa-contour/40 pt-10">
 				<h2 class="text-2xl sm:text-3xl font-extrabold text-mapa-ink font-serif tracking-tight mb-4">
 					Chaining Utilities: Practical Workflows for Researchers and Commuters
@@ -624,7 +601,6 @@ import Footer from '../../components/Footer.astro';
 				</div>
 			</section>
 
-			<!-- Section 3: Client-Side Architecture & Data Integrity -->
 			<section class="border-t border-mapa-contour/40 pt-10">
 				<h2 class="text-2xl sm:text-3xl font-extrabold text-mapa-ink font-serif tracking-tight mb-4">
 					Browser-Native Architecture & Open-Data Integrity
