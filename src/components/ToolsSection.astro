@@ -154,6 +154,12 @@ const tools = [
 							<div class="h-44 bg-mapa-canvas-dark overflow-hidden relative">
 								<Image
 									src={tool.image}
+									widths={[360, 640]}
+									sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+									format="webp"
+									quality={75}
+									loading="lazy"
+									decoding="async"
 									alt={`${tool.name} preview`}
 									class="w-full h-44 object-cover object-top transition-transform duration-500 group-hover:scale-105"
 								/>
