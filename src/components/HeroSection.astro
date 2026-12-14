@@ -5,7 +5,18 @@ import heroBg from '../assets/hero-bg.png';
 
 <section class="relative overflow-hidden">
 	<div class="absolute inset-0 -z-20">
-		<Image src={heroBg} class="w-full h-full object-cover" alt="" loading="eager" fetchpriority="high" />
+		<Image
+			src={heroBg}
+			widths={[640, 1024, 1600]}
+			sizes="100vw"
+			format="webp"
+			quality={75}
+			class="w-full h-full object-cover"
+			alt=""
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+		/>
 	</div>
 
 	<!-- Darken background image so foreground text keeps contrast -->
